@@ -34,4 +34,8 @@ To open the Redcrown Bestiary window from a script macro:
 
 ## License
 
+<<<<<<< HEAD
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+=======
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+>>>>>>> 6852aaf2c999e3411b33e468e8222ff8718bfe5a
