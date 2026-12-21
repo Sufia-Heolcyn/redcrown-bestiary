@@ -5,6 +5,8 @@ import {
 } from "../constants.mjs";
 import { deriveIdentificationData } from "../rules/recall-knowledge.mjs";
 
+const MYSTERY_MAN = "icons/svg/mystery-man.svg";
+
 /**
  * Convert a slug (e.g. "cold-iron" or "void-healing") into Title Case.
  * @param {string} slug
@@ -15,6 +17,28 @@ function humanizeSlug(slug) {
   return slug
     .replace(/[-_]+/g, " ")
     .replace(/\b\w/g, (ch) => ch.toUpperCase());
+}
+
+/**
+ * Capitalize the first character of a display string without mangling existing casing.
+ * @param {string} text
+ * @returns {string}
+ */
+function capitalizeFirst(text) {
+  const s = String(text ?? "").trim();
+  if (!s) return "";
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/**
+ * Safely coerce an Array or Set into an Array.
+ * @param {unknown} collection
+ * @returns {Array}
+ */
+function toArray(collection) {
+  if (Array.isArray(collection)) return collection;
+  if (collection instanceof Set) return Array.from(collection);
+  return [];
 }
 
 /**
@@ -34,37 +58,51 @@ function resolvePrimaryCategory(traits) {
 
 /**
  * Normalize an immunity, weakness, or resistance entry into a lightweight plain object.
+ * Prefers `typeLabel` (pure type name without embedded value/exceptions) to avoid duplicates.
  * @param {object} entry
  * @param {"immunity"|"weakness"|"resistance"} kind
  * @returns {object}
  */
 function normalizeIWR(entry, kind) {
   const type = String(entry?.type ?? "unknown");
-  const label = entry?.typeLabel || entry?.label || humanizeSlug(type);
-  const exceptions = Array.isArray(entry?.exceptions)
-    ? entry.exceptions
-        .map((e) => (typeof e === "string" ? humanizeSlug(e) : String(e?.label ?? e?.type ?? "")))
-        .filter(Boolean)
-    : [];
+  const rawLabel =
+    (typeof entry?.typeLabel === "string" && entry.typeLabel.trim())
+      ? entry.typeLabel
+      : humanizeSlug(type);
+
+  const exceptions = toArray(entry?.exceptions)
+    .map((e) => {
+      if (typeof e === "string") return humanizeSlug(e);
+      if (e && typeof e === "object") {
+        return capitalizeFirst(e.typeLabel || e.label || humanizeSlug(e.type ?? ""));
+      }
+      return "";
+    })
+    .filter(Boolean);
 
   const base = {
     id: foundry.utils.randomID(8),
     type,
-    label: typeof label === "string" ? label : humanizeSlug(type),
+    label: capitalizeFirst(rawLabel),
     exceptions,
     hidden: false
   };
 
   if (kind === "weakness" || kind === "resistance") {
-    base.value = Number(entry?.value ?? 0);
+    const val = Number(entry?.value ?? 0);
+    base.value = Number.isFinite(val) ? val : 0;
   }
 
   if (kind === "resistance") {
-    base.doubleVs = Array.isArray(entry?.doubleVs)
-      ? entry.doubleVs
-          .map((d) => (typeof d === "string" ? humanizeSlug(d) : String(d?.label ?? d?.type ?? "")))
-          .filter(Boolean)
-      : [];
+    base.doubleVs = toArray(entry?.doubleVs)
+      .map((d) => {
+        if (typeof d === "string") return humanizeSlug(d);
+        if (d && typeof d === "object") {
+          return capitalizeFirst(d.typeLabel || d.label || humanizeSlug(d.type ?? ""));
+        }
+        return "";
+      })
+      .filter(Boolean);
   }
 
   return base;
@@ -76,15 +114,20 @@ function normalizeIWR(entry, kind) {
 function extractBlock1(actor) {
   const ac = actor.system?.attributes?.ac ?? {};
   const hp = actor.system?.attributes?.hp ?? {};
+  const acVal = Number(ac.value ?? actor.armorClass?.value ?? 10);
+  const hpMax = Number(hp.max ?? 0);
+  const hpVal = Number(hp.value ?? hpMax);
+  const hpTemp = Number(hp.temp ?? 0);
+
   return {
     ac: {
-      value: Number(ac.value ?? 10),
+      value: Number.isFinite(acVal) ? acVal : 10,
       details: String(ac.details ?? "").trim()
     },
     hp: {
-      value: Number(hp.value ?? hp.max ?? 0),
-      max: Number(hp.max ?? 0),
-      temp: Number(hp.temp ?? 0),
+      value: Number.isFinite(hpVal) ? hpVal : 0,
+      max: Number.isFinite(hpMax) ? hpMax : 0,
+      temp: Number.isFinite(hpTemp) ? hpTemp : 0,
       details: String(hp.details ?? "").trim()
     }
   };
@@ -95,15 +138,9 @@ function extractBlock1(actor) {
  */
 function extractBlock2(actor) {
   const attrs = actor.system?.attributes ?? {};
-  const immunities = Array.isArray(attrs.immunities)
-    ? attrs.immunities.map((i) => normalizeIWR(i, "immunity"))
-    : [];
-  const weaknesses = Array.isArray(attrs.weaknesses)
-    ? attrs.weaknesses.map((w) => normalizeIWR(w, "weakness"))
-    : [];
-  const resistances = Array.isArray(attrs.resistances)
-    ? attrs.resistances.map((r) => normalizeIWR(r, "resistance"))
-    : [];
+  const immunities = toArray(attrs.immunities).map((i) => normalizeIWR(i, "immunity"));
+  const weaknesses = toArray(attrs.weaknesses).map((w) => normalizeIWR(w, "weakness"));
+  const resistances = toArray(attrs.resistances).map((r) => normalizeIWR(r, "resistance"));
 
   return { immunities, weaknesses, resistances };
 }
@@ -114,10 +151,13 @@ function extractBlock2(actor) {
 function extractBlock3(actor) {
   const sysSaves = actor.system?.saves ?? {};
   const prepSaves = actor.saves ?? {};
-  const readSave = (key) => ({
-    value: Number(prepSaves[key]?.mod ?? sysSaves[key]?.value ?? 0),
-    detail: String(sysSaves[key]?.saveDetail ?? "").trim()
-  });
+  const readSave = (key) => {
+    const val = Number(prepSaves[key]?.mod ?? sysSaves[key]?.value ?? 0);
+    return {
+      value: Number.isFinite(val) ? val : 0,
+      detail: String(sysSaves[key]?.saveDetail ?? "").trim()
+    };
+  };
 
   return {
     fortitude: readSave("fortitude"),
@@ -129,6 +169,7 @@ function extractBlock3(actor) {
 
 /**
  * Extract Block 4: Movement (PF2e v14 system.movement.speeds + legacy fallback).
+ * Filters out overland `travel` speed so it does not duplicate Land speed.
  */
 function extractBlock4(actor) {
   const movement = actor.system?.movement ?? {};
@@ -137,11 +178,15 @@ function extractBlock4(actor) {
 
   let land = 0;
   const other = [];
+  const detailParts = [];
 
   if (speedsObj && typeof speedsObj === "object") {
-    land = Number(speedsObj.land?.value ?? speedsObj.land?.total ?? 0);
+    const landVal = Number(speedsObj.land?.value ?? speedsObj.land?.total ?? 0);
+    if (Number.isFinite(landVal) && landVal > 0) land = landVal;
+    if (speedsObj.land?.details) detailParts.push(String(speedsObj.land.details).trim());
+
     for (const [type, spd] of Object.entries(speedsObj)) {
-      if (type === "land" || !spd) continue;
+      if (type === "land" || type === "travel" || !spd) continue;
       const val = Number(spd.value ?? spd.total ?? 0);
       if (Number.isFinite(val) && val > 0) {
         other.push({
@@ -150,17 +195,20 @@ function extractBlock4(actor) {
           label: `${humanizeSlug(type)} ${val} ft.`
         });
       }
+      if (spd.details) detailParts.push(String(spd.details).trim());
     }
   }
 
-  if (land === 0 && Number(legacySpeed.value ?? legacySpeed.total ?? 0) > 0) {
-    land = Number(legacySpeed.value ?? legacySpeed.total ?? 0);
+  if (land === 0) {
+    const legacyLand = Number(legacySpeed.value ?? legacySpeed.total ?? 0);
+    if (Number.isFinite(legacyLand) && legacyLand > 0) land = legacyLand;
   }
 
   if (other.length === 0 && Array.isArray(legacySpeed.otherSpeeds)) {
     for (const s of legacySpeed.otherSpeeds) {
-      const val = Number(s?.value ?? s?.total ?? 0);
-      if (s && Number.isFinite(val) && val > 0) {
+      if (!s || s.type === "travel") continue;
+      const val = Number(s.value ?? s.total ?? 0);
+      if (Number.isFinite(val) && val > 0) {
         other.push({
           type: String(s.type ?? "other"),
           value: val,
@@ -170,7 +218,10 @@ function extractBlock4(actor) {
     }
   }
 
-  const details = String(movement.details ?? legacySpeed.details ?? "").trim();
+  const rawDetails = String(movement.details ?? legacySpeed.details ?? "").trim();
+  if (rawDetails) detailParts.unshift(rawDetails);
+  const details = Array.from(new Set(detailParts.filter(Boolean))).join("; ");
+
   return { land, other, details };
 }
 
@@ -179,70 +230,88 @@ function extractBlock4(actor) {
  */
 function extractBlock5(actor) {
   const ab = actor.system?.abilities ?? {};
+  const readMod = (key) => {
+    const val = Number(ab[key]?.mod ?? 0);
+    return Number.isFinite(val) ? val : 0;
+  };
   return {
-    str: Number(ab.str?.mod ?? 0),
-    dex: Number(ab.dex?.mod ?? 0),
-    con: Number(ab.con?.mod ?? 0),
-    int: Number(ab.int?.mod ?? 0),
-    wis: Number(ab.wis?.mod ?? 0),
-    cha: Number(ab.cha?.mod ?? 0)
+    str: readMod("str"),
+    dex: readMod("dex"),
+    con: readMod("con"),
+    int: readMod("int"),
+    wis: readMod("wis"),
+    cha: readMod("cha")
   };
 }
 
 /**
- * Extract Block 6: Perception & Senses (guards Infinity range on Darkvision).
+ * Extract Block 6: Perception & Senses.
+ * Guards Infinity ranges on Darkvision, prevents duplicate ft/Feet text, and notes blind creatures.
  */
 function extractBlock6(actor) {
-  const perceptionMod = Number(
+  const rawPerc = Number(
     actor.perception?.mod ??
     actor.system?.perception?.mod ??
     actor.system?.attributes?.perception?.value ??
     0
   );
+  const perceptionMod = Number.isFinite(rawPerc) ? rawPerc : 0;
 
   const rawSenses = actor.system?.perception?.senses ?? actor.system?.traits?.senses ?? [];
   const senses = [];
 
-  if (Array.isArray(rawSenses)) {
-    for (const s of rawSenses) {
-      if (!s) continue;
-      if (typeof s === "string") {
-        senses.push({ type: s, acuity: null, range: null, label: humanizeSlug(s) });
-        continue;
-      }
-      const rawRange = Number(s.range);
-      const hasFiniteRange = Number.isFinite(rawRange) && rawRange > 0;
-      const baseName = s.label || humanizeSlug(s.type ?? "");
-      const parts = [baseName];
-      if (
-        s.acuity &&
-        s.acuity !== "precise" &&
-        !baseName.toLowerCase().includes(String(s.acuity).toLowerCase())
-      ) {
-        parts.push(`(${s.acuity})`);
-      }
-      if (hasFiniteRange && !baseName.includes("ft.")) {
-        parts.push(`${rawRange} ft.`);
-      }
-      senses.push({
-        type: String(s.type ?? ""),
-        acuity: s.acuity ?? null,
-        range: hasFiniteRange ? rawRange : null,
-        label: parts.join(" ").trim()
-      });
+  for (const s of toArray(rawSenses)) {
+    if (!s) continue;
+    if (typeof s === "string") {
+      senses.push({ type: s, acuity: null, range: null, label: humanizeSlug(s) });
+      continue;
     }
+
+    const rawRange = Number(s.range);
+    const hasFiniteRange = Number.isFinite(rawRange) && rawRange > 0;
+    const baseName = capitalizeFirst(s.label || humanizeSlug(s.type ?? ""));
+    const parts = [baseName];
+
+    if (
+      s.acuity &&
+      s.acuity !== "precise" &&
+      !baseName.toLowerCase().includes(String(s.acuity).toLowerCase())
+    ) {
+      parts.push(`(${s.acuity})`);
+    }
+
+    if (hasFiniteRange && !/\b(ft\.?|feet)\b/i.test(baseName)) {
+      parts.push(`${rawRange} ft.`);
+    }
+
+    senses.push({
+      type: String(s.type ?? ""),
+      acuity: s.acuity ?? null,
+      range: hasFiniteRange ? rawRange : null,
+      label: parts.join(" ").trim()
+    });
   }
 
-  const details = String(
-    actor.system?.perception?.details ??
-    actor.system?.perception?.vision ??
-    ""
-  ).trim();
+  // Explicitly surface "No Vision" for blind creatures (e.g. oozes)
+  if (
+    actor.system?.perception?.vision === false &&
+    !senses.some((s) => /no vision|blind/i.test(s.label))
+  ) {
+    senses.unshift({
+      type: "no-vision",
+      acuity: null,
+      range: null,
+      label: "No Vision"
+    });
+  }
+
+  const rawDetails = actor.system?.perception?.details;
+  const details = typeof rawDetails === "string" ? rawDetails.trim() : "";
 
   return {
     perception: perceptionMod,
     senses,
-    details: details === "true" || details === "false" ? "" : details
+    details
   };
 }
 
@@ -264,16 +333,27 @@ function extractBlock7(actor) {
       : (data.visible === true || Number(data.rank ?? 0) > 0);
     if (!isTrainedOrNotable) continue;
 
-    const mod = Number(actor.skills?.[slug]?.mod ?? data.base ?? data.value ?? 0);
+    const rawMod = Number(actor.skills?.[slug]?.mod ?? data.base ?? data.value ?? 0);
+    const mod = Number.isFinite(rawMod) ? rawMod : 0;
     const label = actor.skills?.[slug]?.label || SKILL_LABELS[slug] || humanizeSlug(slug);
+
+    const special = Array.isArray(data.special)
+      ? data.special
+          .map((sp) => {
+            if (!sp) return "";
+            const spBase = Number(sp.base);
+            const signed = Number.isFinite(spBase) ? `${spBase >= 0 ? "+" : ""}${spBase}` : "";
+            return `${signed} ${sp.label ?? ""}`.trim();
+          })
+          .filter(Boolean)
+      : [];
+
     skills.push({
       id: foundry.utils.randomID(8),
       slug,
       label,
       value: mod,
-      special: Array.isArray(data.special)
-        ? data.special.map((sp) => `${sp.label ?? ""} +${sp.base ?? ""}`.trim()).filter(Boolean)
-        : [],
+      special,
       hidden: false
     });
     seen.add(slug);
@@ -284,12 +364,12 @@ function extractBlock7(actor) {
   for (const item of loreItems) {
     const slug = item.slug || item.name.toLowerCase().replace(/\s+/g, "-");
     if (seen.has(slug)) continue;
-    const mod = Number(actor.skills?.[slug]?.mod ?? item.system?.mod?.value ?? 0);
+    const rawMod = Number(actor.skills?.[slug]?.mod ?? item.system?.mod?.value ?? 0);
     skills.push({
       id: foundry.utils.randomID(8),
       slug,
       label: item.name,
-      value: mod,
+      value: Number.isFinite(rawMod) ? rawMod : 0,
       special: [],
       hidden: false
     });
@@ -310,9 +390,9 @@ function formatStrikeDamage(damageRolls) {
   return Object.values(damageRolls)
     .filter((d) => d && d.damage)
     .map((d) => {
-      const parts = [d.damage];
-      if (d.category) parts.push(d.category);
-      if (d.damageType) parts.push(d.damageType);
+      const parts = [String(d.damage).trim()];
+      if (d.category) parts.push(String(d.category).trim());
+      if (d.damageType) parts.push(String(d.damageType).trim());
       return parts.join(" ");
     })
     .join(" plus ");
@@ -329,30 +409,36 @@ function resolveActionGlyph(item) {
   if (actionType === "free") return "F";
   if (actionType === "action") {
     const count = Number(item.system?.actions?.value ?? 1);
-    return String(Math.min(Math.max(count, 1), 3));
+    return String(Math.min(Math.max(Number.isFinite(count) ? count : 1, 1), 3));
   }
   return "";
 }
 
 /**
  * Extract Block 8: Abilities (Strikes, Actions, Reactions, Passives, Spellcasting).
+ * Respects Elite/Weak adjustments via prepared actions & spellcasting statistics.
  */
 function extractBlock8(actor) {
+  // Map prepared strikes by source item ID so Elite/Weak bonus adjustments are captured
+  const preparedActions = Array.isArray(actor.system?.actions) ? actor.system.actions : [];
+  const preparedStrikeByItemId = new Map();
+  for (const act of preparedActions) {
+    if (act?.item?.id) preparedStrikeByItemId.set(act.item.id, act);
+  }
+
   // 1. Strikes (from itemTypes.melee — covers both melee & ranged NPC attacks in PF2e)
   const meleeItems = actor.itemTypes?.melee ?? [];
   const strikes = meleeItems.map((item) => {
+    const prep = preparedStrikeByItemId.get(item.id);
     const isMelee = item.isMelee !== undefined
       ? Boolean(item.isMelee)
       : item.system?.weaponType?.value !== "ranged";
 
-    const bonus = Number(item.system?.bonus?.value ?? 0);
-    const traits = Array.isArray(item.system?.traits?.value)
-      ? item.system.traits.value.map(humanizeSlug)
-      : [];
+    const rawBonus = Number(prep?.totalModifier ?? item.system?.bonus?.value ?? 0);
+    const bonus = Number.isFinite(rawBonus) ? rawBonus : 0;
+    const traits = toArray(item.system?.traits?.value).map(humanizeSlug);
     const damage = formatStrikeDamage(item.system?.damageRolls);
-    const effects = Array.isArray(item.system?.attackEffects?.value)
-      ? item.system.attackEffects.value.map(humanizeSlug)
-      : [];
+    const effects = toArray(item.system?.attackEffects?.value).map(humanizeSlug);
 
     return {
       id: foundry.utils.randomID(8),
@@ -374,10 +460,8 @@ function extractBlock8(actor) {
 
   for (const item of actionItems) {
     const actionType = item.system?.actionType?.value ?? "passive";
-    const traits = Array.isArray(item.system?.traits?.value)
-      ? item.system.traits.value.map(humanizeSlug)
-      : [];
-    const description = String(item.system?.description?.value ?? "").trim();
+    const traits = toArray(item.system?.traits?.value).map(humanizeSlug);
+    const description = String(item.description || item.system?.description?.value || "").trim();
 
     const record = {
       id: foundry.utils.randomID(8),
@@ -405,17 +489,20 @@ function extractBlock8(actor) {
     const tradition = entry.system?.tradition?.value
       ? humanizeSlug(entry.system.tradition.value)
       : "";
-    const dc = Number(entry.system?.spelldc?.dc ?? 0);
-    const attack = Number(entry.system?.spelldc?.value ?? 0);
+    const rawDC = Number(entry.statistic?.dc?.value ?? entry.system?.spelldc?.dc ?? 0);
+    const rawAttack = Number(entry.statistic?.check?.mod ?? entry.system?.spelldc?.value ?? 0);
+    const dc = Number.isFinite(rawDC) ? rawDC : 0;
+    const attack = Number.isFinite(rawAttack) ? rawAttack : 0;
 
     const entrySpells = allSpells
       .filter((sp) => sp.system?.location?.value === entry.id)
       .map((sp) => {
-        const rawTraits = Array.isArray(sp.system?.traits?.value) ? sp.system.traits.value : [];
+        const rawTraits = toArray(sp.system?.traits?.value);
         const isCantrip = rawTraits.includes("cantrip") || Boolean(sp.isCantrip);
-        const rank = isCantrip
+        const rawRank = isCantrip
           ? 0
           : Number(sp.system?.location?.heightenedLevel ?? sp.rank ?? sp.system?.level?.value ?? 1);
+        const rank = Number.isFinite(rawRank) ? rawRank : 1;
         const usesMax = Number(sp.system?.location?.uses?.max ?? 0);
 
         return {
@@ -423,7 +510,7 @@ function extractBlock8(actor) {
           name: sp.name,
           rank,
           isCantrip,
-          uses: usesMax > 0 ? `${usesMax}/day` : "",
+          uses: Number.isFinite(usesMax) && usesMax > 0 ? `${usesMax}/day` : "",
           hidden: false
         };
       })
@@ -450,6 +537,19 @@ function extractBlock8(actor) {
 }
 
 /**
+ * Resolve the best portrait image for an NPC (falls back to prototype token art if portrait is mystery-man).
+ * @param {Actor} actor
+ * @returns {string}
+ */
+function resolveCreatureImage(actor) {
+  const portrait = actor.img;
+  if (portrait && portrait !== MYSTERY_MAN) return portrait;
+  const tokenArt = actor.prototypeToken?.texture?.src;
+  if (tokenArt && tokenArt !== MYSTERY_MAN) return tokenArt;
+  return ASSETS.UNKNOWN_CREATURE;
+}
+
+/**
  * Convert a PF2e NPC Actor into a lightweight, self-contained Redcrown Bestiary snapshot.
  * @param {Actor} actor
  * @returns {object}
@@ -460,10 +560,11 @@ export function extractActorSnapshot(actor) {
   }
 
   const now = Date.now();
-  const rawTraits = Array.isArray(actor.system?.traits?.value) ? actor.system.traits.value : [];
+  const rawTraits = Array.from(new Set(toArray(actor.system?.traits?.value).map(String)));
   const rarity = String(actor.system?.traits?.rarity ?? "common").toLowerCase();
   const size = String(actor.system?.traits?.size?.value ?? "med").toLowerCase();
-  const level = Number(actor.system?.details?.level?.value ?? 0);
+  const rawLevel = Number(actor.system?.details?.level?.value ?? 0);
+  const level = Number.isFinite(rawLevel) ? rawLevel : 0;
   const category = resolvePrimaryCategory(rawTraits);
 
   const publicNotes = String(actor.system?.details?.publicNotes ?? "").trim();
@@ -481,7 +582,7 @@ export function extractActorSnapshot(actor) {
     name: actor.name,
     maskedName: game.i18n.localize("REDCROWN_BESTIARY.Identity.UnknownCreature"),
     category,
-    img: actor.img || ASSETS.UNKNOWN_CREATURE,
+    img: resolveCreatureImage(actor),
     level,
     rarity,
     size,
@@ -564,7 +665,20 @@ export function mergeResyncedSnapshot(existingEntry, actor) {
   fresh.blocks[8].actions = preserveHiddenFlags(existingEntry.blocks?.[8]?.actions, fresh.blocks[8].actions, "name");
   fresh.blocks[8].reactions = preserveHiddenFlags(existingEntry.blocks?.[8]?.reactions, fresh.blocks[8].reactions, "name");
   fresh.blocks[8].passives = preserveHiddenFlags(existingEntry.blocks?.[8]?.passives, fresh.blocks[8].passives, "name");
-  fresh.blocks[8].spellcasting = preserveHiddenFlags(existingEntry.blocks?.[8]?.spellcasting, fresh.blocks[8].spellcasting, "name");
+
+  // Preserve redactions on both spellcasting entries and individual nested spells
+  const oldSpellEntries = existingEntry.blocks?.[8]?.spellcasting ?? [];
+  fresh.blocks[8].spellcasting = preserveHiddenFlags(oldSpellEntries, fresh.blocks[8].spellcasting, "name").map(
+    (sc) => {
+      const matchingOld = oldSpellEntries.find(
+        (oldSc) => String(oldSc?.name ?? "").toLowerCase() === String(sc.name ?? "").toLowerCase()
+      );
+      return {
+        ...sc,
+        spells: matchingOld ? preserveHiddenFlags(matchingOld.spells, sc.spells, "name") : sc.spells
+      };
+    }
+  );
 
   return {
     ...fresh,

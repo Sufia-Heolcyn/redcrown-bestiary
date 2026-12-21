@@ -141,7 +141,7 @@
     {{/if}}
   </header>
 
-  {{!-- Centerpiece Portrait Showcase (Witcher Vignette Style) --}}
+  {{!-- Centerpiece Portrait Showcase --}}
   <div class="rcb-portrait-stage">
     <div class="rcb-portrait-aura"></div>
     <img class="rcb-portrait-img" src="{{selected.img}}" alt="{{selected.name}}" />
@@ -228,7 +228,7 @@
       {{/if}}
     </article>
 
-    {{!-- BLOCK 2: WEAKNESS & RESISTANCE (Witcher "VULNERABLE AGAINST" Inspired) --}}
+    {{!-- BLOCK 2: WEAKNESS & RESISTANCE --}}
     <article class="rcb-block-card rcb-block-iwr {{#if selected.blocks.2.unlocked}}is-unlocked{{else}}is-locked{{/if}}">
       <header class="rcb-block-header">
         <span class="rcb-block-title">
@@ -361,7 +361,7 @@
     </article>
   </div>
 
-  {{!-- GM Recall Knowledge Roll Bar (GM View Only) --}}
+  {{!-- GM Recall Knowledge Roll Bar & Reveals Block (GM View Only) --}}
   {{#if isGMView}}
     {{#if selected.rk}}
       <section class="rcb-rk-bar">
@@ -435,5 +435,60 @@
         </div>
       </section>
     {{/if}}
+
+    <section class="rcb-reveals-bar">
+      <div class="rcb-reveals-head">
+        <span class="rcb-rk-heading">
+          <i class="fa-solid fa-eye"></i>
+          {{localize "REDCROWN_BESTIARY.Reveals.Title"}}
+        </span>
+      </div>
+
+      <div class="rcb-reveals-grid">
+        <button
+          type="button"
+          class="rcb-reveal-btn rcb-reveal-crit-success"
+          data-action="openRevealDialog"
+          data-entry-id="{{selected.id}}"
+          data-outcome="criticalSuccess"
+        >
+          <i class="fa-solid fa-crown"></i>
+          <span>{{localize "REDCROWN_BESTIARY.RecallKnowledge.CritSuccess"}}</span>
+        </button>
+
+        <button
+          type="button"
+          class="rcb-reveal-btn rcb-reveal-success"
+          data-action="openRevealDialog"
+          data-entry-id="{{selected.id}}"
+          data-outcome="success"
+        >
+          <i class="fa-solid fa-check"></i>
+          <span>{{localize "REDCROWN_BESTIARY.RecallKnowledge.Success"}}</span>
+        </button>
+
+        <button
+          type="button"
+          class="rcb-reveal-btn rcb-reveal-failure"
+          data-action="openRevealDialog"
+          data-entry-id="{{selected.id}}"
+          data-outcome="failure"
+        >
+          <i class="fa-solid fa-minus"></i>
+          <span>{{localize "REDCROWN_BESTIARY.RecallKnowledge.Failure"}}</span>
+        </button>
+
+        <button
+          type="button"
+          class="rcb-reveal-btn rcb-reveal-crit-failure"
+          data-action="openRevealDialog"
+          data-entry-id="{{selected.id}}"
+          data-outcome="criticalFailure"
+        >
+          <i class="fa-solid fa-xmark"></i>
+          <span>{{localize "REDCROWN_BESTIARY.RecallKnowledge.CritFailure"}}</span>
+        </button>
+      </div>
+    </section>
   {{/if}}
 </div>

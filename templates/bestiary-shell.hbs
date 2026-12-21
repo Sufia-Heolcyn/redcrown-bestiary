@@ -2,13 +2,10 @@
   {{!-- Top Atmospheric Header Bar --}}
   <header class="rcb-topbar">
     <div class="rcb-brand">
-      <img class="rcb-brand-emblem" src="{{emblemImg}}" alt="" />
-      <div class="rcb-brand-text">
-        <h1 class="rcb-title">{{localize "REDCROWN_BESTIARY.Title"}}</h1>
-        {{#if isPlayerPreview}}
-          <span class="rcb-preview-pill">{{localize "REDCROWN_BESTIARY.Header.ViewPlayer"}}</span>
-        {{/if}}
-      </div>
+      <img class="rcb-brand-emblem" src="{{emblemImg}}" alt="{{localize 'REDCROWN_BESTIARY.Title'}}" />
+      {{#if isPlayerPreview}}
+        <span class="rcb-preview-pill">{{localize "REDCROWN_BESTIARY.Header.ViewPlayer"}}</span>
+      {{/if}}
     </div>
 
     <div class="rcb-search-wrap">
@@ -79,7 +76,7 @@
     </aside>
 
     {{#if selected}}
-      {{!-- Middle Column: Identity, Portrait, Blocks 1 & 2, GM RK Bar --}}
+      {{!-- Middle Column: Identity, Portrait, Blocks 1 & 2, GM RK & Reveals Bars --}}
       <section class="rcb-col rcb-col-center">
         {{> "modules/redcrown-bestiary/templates/parts/creature-center.hbs"}}
       </section>
