@@ -407,6 +407,33 @@ export const BestiaryStore = {
   },
 
   /**
+   * Apply a Recall Knowledge degree-of-success reveal in one atomic update.
+   * @param {string} id
+   * @param {object} payload
+   * @param {Record<string, boolean>} [payload.visibility={}]
+   * @param {number[]} [payload.blocks=[]]
+   */
+  async applyRevealOutcome(id, { visibility = {}, blocks = [] } = {}) {
+    const master = this.getMasterEntries();
+    const entry = master[id];
+    if (!entry) return null;
+
+    for (const [field, val] of Object.entries(visibility)) {
+      if (val) entry.visibility[field] = true;
+    }
+    for (const blockNum of blocks) {
+      const key = Number(blockNum);
+      if (key >= 1 && key <= 8) {
+        entry.visibility.blocks[key] = true;
+      }
+    }
+
+    entry.updatedAt = Date.now();
+    await this._commitMasterEntries(master);
+    return entry;
+  },
+
+  /**
    * Reveal or lock all 8 stat blocks (plus identity when revealing all).
    * @param {string} id
    * @param {boolean} unlocked

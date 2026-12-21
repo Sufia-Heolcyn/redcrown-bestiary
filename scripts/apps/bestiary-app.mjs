@@ -13,6 +13,7 @@ import {
 } from "../rules/recall-knowledge.mjs";
 import { LoreEditorApp } from "./lore-editor-app.mjs";
 import { RKConfigApp } from "./rk-config-app.mjs";
+import { RevealDialogApp } from "./reveal-dialog-app.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -112,6 +113,7 @@ export class RedcrownBestiaryApp extends HandlebarsApplicationMixin(ApplicationV
       revealAllBlocks: RedcrownBestiaryApp.#onRevealAllBlocks,
       lockAllBlocks: RedcrownBestiaryApp.#onLockAllBlocks,
       sendRKPrompt: RedcrownBestiaryApp.#onSendRKPrompt,
+      openRevealDialog: RedcrownBestiaryApp.#onOpenRevealDialog,
       openLoreEditor: RedcrownBestiaryApp.#onOpenLoreEditor,
       openRKConfig: RedcrownBestiaryApp.#onOpenRKConfig,
       resyncCreature: RedcrownBestiaryApp.#onResyncCreature,
@@ -254,7 +256,7 @@ export class RedcrownBestiaryApp extends HandlebarsApplicationMixin(ApplicationV
 
   /**
    * Build the structured view-model for the currently selected creature across
-   * the Middle Column (Identity, Portrait, Blocks 1–2, RK Bar) and Right Column (Blocks 3–8 & Lore).
+   * the Middle Column (Identity, Portrait, Blocks 1–2, RK & Reveals Bars) and Right Column (Blocks 3–8 & Lore).
    *
    * @param {object} entry
    * @param {boolean} isGMView
@@ -706,6 +708,14 @@ export class RedcrownBestiaryApp extends HandlebarsApplicationMixin(ApplicationV
     const entry = BestiaryStore.getEntry(entryId, "gm");
     if (!entry) return;
     await postRecallKnowledgeCard(entry, { skillFilter });
+  }
+
+  static #onOpenRevealDialog(_event, target) {
+    if (!game.user.isGM) return;
+    const entryId = target.dataset.entryId || this.selectedId;
+    const outcome = target.dataset.outcome;
+    if (!entryId || !outcome) return;
+    new RevealDialogApp({ entryId, outcome }).render({ force: true });
   }
 
   static #onOpenLoreEditor(_event, target) {

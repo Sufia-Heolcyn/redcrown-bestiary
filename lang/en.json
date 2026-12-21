@@ -40,6 +40,24 @@
       "BlocksUnlocked": "{unlocked}/{total} Blocks"
     },
 
+    "Reveals": {
+      "Title": "Reveals",
+      "AutoRevealedHeading": "Automatically Revealed",
+      "ChooseBlocksHeading": "Select Stat Blocks to Unlock (Choose {count})",
+      "ItemVisible": "Bestiary Entry (Visible to Players)",
+      "ItemTrueName": "Creature's True Name",
+      "ItemName": "Creature's Name",
+      "ItemTraits": "Traits (Level, Rarity & Size)",
+      "ItemLore": "General Lore (Behavior, Origins & Habits)",
+      "AlreadyRevealed": "Already Revealed",
+      "WillReveal": "Will Reveal",
+      "NothingRevealed": "Nothing is revealed. No further Recall Knowledge checks may be attempted against this creature (or identical kinds) for the remainder of the encounter.",
+      "AllBlocksUnlocked": "All 8 Stat Blocks are already unlocked for this creature.",
+      "UnlockedTag": "Unlocked",
+      "ApplyReveal": "Apply Reveal",
+      "Close": "Close"
+    },
+
     "Tabs": {
       "Statistics": "Statistics",
       "Lore": "Lore"

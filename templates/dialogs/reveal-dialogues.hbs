@@ -1,0 +1,93 @@
+<div class="rcb-dialog-body rcb-reveal-body">
+  {{#if missing}}
+    <p>Entry not found.</p>
+  {{else}}
+    {{!-- Degree of Success Header Banner --}}
+    <div class="rcb-reveal-banner rcb-outcome-{{cssClass}}">
+      <div class="rcb-reveal-banner-title">
+        <i class="{{icon}}"></i>
+        <span>{{outcomeLabel}}</span>
+      </div>
+      <p class="rcb-reveal-banner-desc">{{outcomeSummary}}</p>
+    </div>
+
+    {{!-- Automatically Revealed Information --}}
+    <section class="rcb-reveal-section">
+      <h4 class="rcb-reveal-section-title">
+        {{localize "REDCROWN_BESTIARY.Reveals.AutoRevealedHeading"}}
+      </h4>
+
+      {{#if hasAutoItems}}
+        <ul class="rcb-auto-reveal-list">
+          {{#each autoItems as |item|}}
+            <li class="rcb-auto-reveal-item {{#if item.alreadyRevealed}}is-already{{/if}}">
+              <i class="fa-solid {{#if item.alreadyRevealed}}fa-circle-check{{else}}fa-eye{{/if}}"></i>
+              <span class="rcb-auto-reveal-label">{{item.label}}</span>
+              <span class="rcb-auto-reveal-status">
+                {{#if item.alreadyRevealed}}
+                  {{localize "REDCROWN_BESTIARY.Reveals.AlreadyRevealed"}}
+                {{else}}
+                  {{localize "REDCROWN_BESTIARY.Reveals.WillReveal"}}
+                {{/if}}
+              </span>
+            </li>
+          {{/each}}
+        </ul>
+      {{else}}
+        <p class="rcb-reveal-none">{{localize "REDCROWN_BESTIARY.Reveals.NothingRevealed"}}</p>
+      {{/if}}
+    </section>
+
+    {{!-- Stat Block Picker (Only for Success / Critical Success) --}}
+    {{#if showBlockPicker}}
+      <section class="rcb-reveal-section">
+        <div class="rcb-reveal-picker-head">
+          <h4 class="rcb-reveal-section-title">
+            {{localize "REDCROWN_BESTIARY.Reveals.ChooseBlocksHeading" count=maxBlocks}}
+          </h4>
+          {{#unless allBlocksUnlocked}}
+            <span class="rcb-pick-counter">0 / {{effectiveMaxBlocks}}</span>
+          {{/unless}}
+        </div>
+
+        {{#if allBlocksUnlocked}}
+          <p class="rcb-reveal-none">{{localize "REDCROWN_BESTIARY.Reveals.AllBlocksUnlocked"}}</p>
+        {{else}}
+          <div class="rcb-block-pick-grid">
+            {{#each blockChoices as |blk|}}
+              <label class="rcb-block-pick-card {{#if blk.alreadyUnlocked}}is-already-unlocked{{/if}}">
+                <input
+                  type="checkbox"
+                  name="revealBlock"
+                  value="{{blk.id}}"
+                  {{#if blk.alreadyUnlocked}}checked disabled data-already-unlocked="true"{{/if}}
+                />
+                <span class="rcb-block-num">{{blk.id}}</span>
+                <span class="rcb-block-pick-label">{{blk.label}}</span>
+                {{#if blk.alreadyUnlocked}}
+                  <span class="rcb-block-pick-tag">{{localize "REDCROWN_BESTIARY.Reveals.UnlockedTag"}}</span>
+                {{/if}}
+              </label>
+            {{/each}}
+          </div>
+        {{/if}}
+      </section>
+    {{/if}}
+
+    <footer class="rcb-dialog-footer">
+      {{#if isCriticalFailure}}
+        <button type="button" class="rcb-btn-secondary" data-action="cancel">
+          {{localize "REDCROWN_BESTIARY.Reveals.Close"}}
+        </button>
+      {{else}}
+        <button type="button" class="rcb-btn-secondary" data-action="cancel">
+          {{localize "REDCROWN_BESTIARY.Actions.Cancel"}}
+        </button>
+        <button type="submit" class="rcb-btn-primary">
+          <i class="fa-solid fa-eye"></i>
+          {{localize "REDCROWN_BESTIARY.Reveals.ApplyReveal"}}
+        </button>
+      {{/if}}
+    </footer>
+  {{/if}}
+</div>

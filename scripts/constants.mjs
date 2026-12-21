@@ -9,7 +9,8 @@ export const TEMPLATES = {
   EMPTY_STATE: `modules/${MODULE_ID}/templates/parts/empty-state.hbs`,
   LORE_EDITOR: `modules/${MODULE_ID}/templates/dialogs/lore-editor.hbs`,
   RK_CONFIG: `modules/${MODULE_ID}/templates/dialogs/rk-config.hbs`,
-  CHAT_RK_CARD: `modules/${MODULE_ID}/templates/chat/recall-knowledge-card.hbs`
+  CHAT_RK_CARD: `modules/${MODULE_ID}/templates/chat/recall-knowledge-card.hbs`,
+  REVEAL_DIALOG: `modules/${MODULE_ID}/templates/dialogs/reveal-dialog.hbs`
 };
 
 export const ASSETS = {
