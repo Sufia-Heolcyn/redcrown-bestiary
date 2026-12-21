@@ -1,0 +1,93 @@
+<div class="rcb-chat-card" data-entry-id="{{entryId}}">
+  <header class="rcb-chat-header">
+    <img class="rcb-chat-thumb" src="{{img}}" alt="{{displayName}}" />
+    <div class="rcb-chat-titles">
+      <h3 class="rcb-chat-title">
+        <span class="action-glyph rcb-glyph">1</span>
+        {{localize "REDCROWN_BESTIARY.RecallKnowledge.Title"}}: {{displayName}}
+      </h3>
+      <span class="rcb-chat-subtitle">{{localize "REDCROWN_BESTIARY.RecallKnowledge.ChatSubtitle"}}</span>
+    </div>
+  </header>
+
+  <div class="rcb-chat-actions">
+    {{#if skillChecks.length}}
+      <div class="rcb-chat-skill-row">
+        {{#each skillChecks as |check|}}
+          <div class="rcb-chat-check-wrap">
+            {{{check.enrichedHtml}}}
+          </div>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if (or includeUnspecific includeSpecific)}}
+      <div class="rcb-chat-lore-row">
+        {{#if includeUnspecific}}
+          <button
+            type="button"
+            class="rcb-chat-lore-btn"
+            data-rcb-action="roll-lore-rk"
+            data-lore-tier="unspecific"
+          >
+            <i class="fa-solid fa-book"></i>
+            {{localize "REDCROWN_BESTIARY.RecallKnowledge.RollUnspecific"}}
+          </button>
+        {{/if}}
+
+        {{#if includeSpecific}}
+          <button
+            type="button"
+            class="rcb-chat-lore-btn"
+            data-rcb-action="roll-lore-rk"
+            data-lore-tier="specific"
+          >
+            <i class="fa-solid fa-book-bookmark"></i>
+            {{localize "REDCROWN_BESTIARY.RecallKnowledge.RollSpecific"}}
+          </button>
+        {{/if}}
+      </div>
+    {{/if}}
+  </div>
+
+  {{!-- GM-Only Reference & Quick Open (removed on Player clients via renderChatMessageHTML) --}}
+  <footer class="rcb-chat-gm-footer rcb-gm-only">
+    <div class="rcb-chat-gm-meta">
+      {{#if nameIsMasked}}
+        <div><strong>True Name:</strong> {{trueName}}</div>
+      {{/if}}
+      <div class="rcb-chat-gm-dcs">
+        <span>Base DC <strong>{{dcs.baseDC}}</strong></span>
+        <span>Unspec Lore <strong>{{dcs.unspecificLoreDC}}</strong></span>
+        <span>Spec Lore <strong>{{dcs.specificLoreDC}}</strong></span>
+      </div>
+      {{#if unspecificLores.length}}
+        <div class="rcb-chat-lore-hints"><strong>Unspecific:</strong> {{unspecificLores}}</div>
+      {{/if}}
+      {{#if specificLores.length}}
+        <div class="rcb-chat-lore-hints"><strong>Specific:</strong> {{specificLores}}</div>
+      {{/if}}
+    </div>
+
+    <details class="rcb-chat-outcomes">
+      <summary>{{localize "REDCROWN_BESTIARY.RecallKnowledge.OutcomesTitle"}}</summary>
+      <ul>
+        {{#each outcomes as |o|}}
+          <li class="rcb-outcome-{{o.cssClass}}">
+            <strong>{{o.label}}:</strong> {{o.description}}
+          </li>
+        {{/each}}
+      </ul>
+    </details>
+
+    <button
+      type="button"
+      class="rcb-chat-open-btn"
+      data-rcb-action="open-bestiary-entry"
+      data-entry-id="{{entryId}}"
+    >
+      <i class="fa-solid fa-book-skull"></i>
+      {{localize "REDCROWN_BESTIARY.Header.OpenInBestiary"}}
+    </button>
+  </footer>
+</div>

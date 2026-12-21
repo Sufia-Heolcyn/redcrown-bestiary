@@ -1,0 +1,1688 @@
+/* ==========================================================================
+   Redcrown Bestiary — Witcher 3 / Redcrown Atmospheric Stylesheet
+   Strictly scoped under .redcrown-bestiary and .rcb-chat-card
+   ========================================================================== */
+
+.redcrown-bestiary {
+  --rcb-bg-void: #0a0908;
+  --rcb-bg-panel: #12100e;
+  --rcb-bg-elevated: #1a1714;
+  --rcb-bg-card: rgba(20, 17, 14, 0.9);
+  --rcb-border-subtle: rgba(200, 169, 110, 0.22);
+  --rcb-border-brass: rgba(200, 169, 110, 0.48);
+  --rcb-border-bright: #e5d2a7;
+  --rcb-gold: #c8a96e;
+  --rcb-gold-dim: #8a734a;
+  --rcb-crimson: #9e2329;
+  --rcb-crimson-bright: #c9333b;
+  --rcb-crimson-dark: #4f1115;
+  --rcb-text-primary: #ece5d8;
+  --rcb-text-body: #cfc6b6;
+  --rcb-text-muted: #8f8678;
+  --rcb-font-display: "Modesto Condensed", "Cinzel", Georgia, "Times New Roman", serif;
+  --rcb-font-body: "Signika", system-ui, -apple-system, sans-serif;
+
+  color: var(--rcb-text-body);
+  font-family: var(--rcb-font-body);
+}
+
+.redcrown-bestiary .window-header {
+  background: linear-gradient(180deg, #1b1613 0%, #0e0c0b 100%);
+  border-bottom: 1px solid var(--rcb-border-brass);
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .window-content {
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 48% 36%, rgba(62, 46, 30, 0.24) 0%, transparent 56%),
+    radial-gradient(circle at 86% 84%, rgba(120, 26, 30, 0.14) 0%, transparent 52%),
+    var(--rcb-bg-void);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.redcrown-bestiary * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 169, 110, 0.35) rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================================================================
+   Main Shell & Top Bar
+   ========================================================================== */
+
+.redcrown-bestiary .rcb-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.redcrown-bestiary .rcb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1rem;
+  background: linear-gradient(180deg, rgba(24, 20, 16, 0.96) 0%, rgba(12, 10, 9, 0.96) 100%);
+  border-bottom: 1px solid var(--rcb-border-brass);
+  flex-shrink: 0;
+}
+
+.redcrown-bestiary .rcb-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.redcrown-bestiary .rcb-brand-emblem {
+  width: 30px;
+  height: 30px;
+  border: none;
+  flex-shrink: 0;
+}
+
+.redcrown-bestiary .rcb-brand-text {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.redcrown-bestiary .rcb-title {
+  margin: 0;
+  border: none;
+  font-family: var(--rcb-font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rcb-text-primary);
+  line-height: 1;
+}
+
+.redcrown-bestiary .rcb-preview-pill {
+  padding: 0.15rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--rcb-crimson);
+  border: 1px solid var(--rcb-crimson-bright);
+  border-radius: 2px;
+}
+
+.redcrown-bestiary .rcb-search-wrap {
+  position: relative;
+  flex: 1 1 220px;
+  max-width: 340px;
+}
+
+.redcrown-bestiary .rcb-search-icon {
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--rcb-gold-dim);
+  font-size: 0.8rem;
+  pointer-events: none;
+}
+
+.redcrown-bestiary .rcb-search-input {
+  width: 100%;
+  height: 30px;
+  padding: 0 0.65rem 0 1.95rem;
+  background: rgba(8, 7, 6, 0.85);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  color: var(--rcb-text-primary);
+  font-size: 0.85rem;
+}
+
+.redcrown-bestiary .rcb-search-input:focus {
+  outline: none;
+  border-color: var(--rcb-gold);
+  box-shadow: 0 0 0 1px rgba(200, 169, 110, 0.35);
+}
+
+.redcrown-bestiary .rcb-topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+.redcrown-bestiary .rcb-filter-group,
+.redcrown-bestiary .rcb-view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(10, 9, 8, 0.75);
+}
+
+.redcrown-bestiary .rcb-pill-btn,
+.redcrown-bestiary .rcb-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--rcb-text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.redcrown-bestiary .rcb-pill-btn:hover,
+.redcrown-bestiary .rcb-toggle-btn:hover {
+  color: var(--rcb-text-primary);
+  background: rgba(200, 169, 110, 0.12);
+}
+
+.redcrown-bestiary .rcb-pill-btn.is-active {
+  color: var(--rcb-text-primary);
+  background: rgba(200, 169, 110, 0.22);
+}
+
+.redcrown-bestiary .rcb-toggle-btn.is-active {
+  color: #fff;
+  background: linear-gradient(180deg, var(--rcb-crimson) 0%, var(--rcb-crimson-dark) 100%);
+}
+
+/* ==========================================================================
+   3-Column Grid Layout
+   ========================================================================== */
+
+.redcrown-bestiary .rcb-workspace {
+  display: grid;
+  grid-template-columns: minmax(235px, 26%) minmax(330px, 38%) minmax(310px, 36%);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.redcrown-bestiary .rcb-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.redcrown-bestiary .rcb-col-left {
+  background: linear-gradient(180deg, rgba(16, 14, 12, 0.94) 0%, rgba(10, 9, 8, 0.98) 100%);
+  border-right: 1px solid var(--rcb-border-subtle);
+}
+
+.redcrown-bestiary .rcb-col-center {
+  overflow-y: auto;
+  padding: 0.9rem 1.05rem 1.1rem;
+  background: radial-gradient(circle at 50% 34%, rgba(56, 42, 28, 0.22) 0%, rgba(10, 9, 8, 0.25) 68%);
+}
+
+.redcrown-bestiary .rcb-col-right {
+  background: linear-gradient(180deg, rgba(20, 17, 14, 0.92) 0%, rgba(12, 10, 9, 0.96) 100%);
+  border-left: 1px solid var(--rcb-border-subtle);
+}
+
+.redcrown-bestiary .rcb-col-empty {
+  grid-column: 2 / span 2;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+/* ==========================================================================
+   Left Column: Witcher Category Accordions & Creature Rows
+   ========================================================================== */
+
+.redcrown-bestiary .rcb-list-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.7rem 0.65rem;
+}
+
+.redcrown-bestiary .rcb-category-group {
+  margin-bottom: 0.65rem;
+}
+
+.redcrown-bestiary .rcb-category-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.65rem;
+  background: linear-gradient(90deg, rgba(28, 23, 18, 0.95) 0%, rgba(15, 13, 11, 0.9) 100%);
+  border: 1px solid var(--rcb-border-brass);
+  border-radius: 1px;
+  color: var(--rcb-gold);
+  font-family: var(--rcb-font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.redcrown-bestiary .rcb-category-header:hover {
+  border-color: var(--rcb-border-bright);
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-bestiary .rcb-category-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.redcrown-bestiary .rcb-category-pip {
+  width: 6px;
+  height: 6px;
+  background: var(--rcb-gold);
+  transform: rotate(45deg);
+  display: inline-block;
+  box-shadow: 0 0 6px rgba(200, 169, 110, 0.7);
+}
+
+.redcrown-bestiary .rcb-category-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--rcb-font-body);
+  font-size: 0.75rem;
+  color: var(--rcb-text-muted);
+}
+
+.redcrown-bestiary .rcb-creature-list {
+  list-style: none;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.redcrown-bestiary .rcb-creature-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.45rem;
+  background: rgba(18, 16, 14, 0.65);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.redcrown-bestiary .rcb-creature-row:hover {
+  background: rgba(34, 29, 23, 0.85);
+  border-color: var(--rcb-border-subtle);
+}
+
+.redcrown-bestiary .rcb-creature-row.is-selected {
+  background: linear-gradient(90deg, rgba(46, 36, 26, 0.92) 0%, rgba(22, 18, 14, 0.9) 100%);
+  border: 1px solid var(--rcb-border-bright);
+  box-shadow:
+    inset 0 0 0 1px rgba(200, 169, 110, 0.35),
+    0 0 10px rgba(200, 169, 110, 0.16);
+}
+
+.redcrown-bestiary .rcb-creature-row.is-undiscovered {
+  opacity: 0.72;
+}
+
+.redcrown-bestiary .rcb-row-thumb {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 1px solid var(--rcb-border-brass);
+  background: #090807;
+  overflow: hidden;
+}
+
+.redcrown-bestiary .rcb-row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: none;
+}
+
+.redcrown-bestiary .rcb-row-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.redcrown-bestiary .rcb-row-name {
+  color: var(--rcb-text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.redcrown-bestiary .rcb-row-alias {
+  color: var(--rcb-text-muted);
+  font-size: 0.72rem;
+  font-style: italic;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.redcrown-bestiary .rcb-row-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.redcrown-bestiary .rcb-progress-chip {
+  padding: 0.1rem 0.35rem;
+  font-size: 0.68rem;
+  color: var(--rcb-gold);
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+}
+
+.redcrown-bestiary .rcb-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--rcb-text-muted);
+  cursor: pointer;
+}
+
+.redcrown-bestiary .rcb-icon-btn:hover {
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-bestiary .rcb-row-eye.is-revealed {
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-list-empty {
+  padding: 1.5rem 0.75rem;
+  text-align: center;
+  color: var(--rcb-text-muted);
+  font-size: 0.85rem;
+}
+
+.redcrown-bestiary .rcb-list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  border-top: 1px solid var(--rcb-border-subtle);
+  background: rgba(8, 7, 6, 0.85);
+  color: var(--rcb-text-muted);
+  font-size: 0.74rem;
+}
+
+/* ==========================================================================
+   Middle Column: Identity, Portrait, Blocks 1 & 2, Recall Knowledge Bar
+   ========================================================================== */
+
+.redcrown-bestiary .rcb-center-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.redcrown-bestiary .rcb-identity-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.redcrown-bestiary .rcb-identity-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.redcrown-bestiary .rcb-creature-name {
+  margin: 0;
+  border: none;
+  font-family: var(--rcb-font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rcb-text-primary);
+  line-height: 1.05;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.redcrown-bestiary .rcb-masked-subtitle {
+  font-size: 0.76rem;
+  color: var(--rcb-text-muted);
+  margin-top: 0.15rem;
+}
+
+.redcrown-bestiary .rcb-inline-eye {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: rgba(15, 13, 11, 0.75);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  color: var(--rcb-text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.redcrown-bestiary .rcb-inline-eye.is-revealed {
+  color: var(--rcb-gold);
+  border-color: var(--rcb-border-brass);
+}
+
+.redcrown-bestiary .rcb-level-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.25rem 0.55rem;
+  background: rgba(18, 15, 12, 0.9);
+  border: 1px solid var(--rcb-border-brass);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.redcrown-bestiary .rcb-level-num {
+  font-family: var(--rcb-font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-bestiary .rcb-rarity-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-rarity-uncommon { border-color: #a85a2a; }
+.redcrown-bestiary .rcb-rarity-uncommon .rcb-rarity-tag { color: #e28b52; }
+.redcrown-bestiary .rcb-rarity-rare { border-color: #2f5b9e; }
+.redcrown-bestiary .rcb-rarity-rare .rcb-rarity-tag { color: #75a9f5; }
+.redcrown-bestiary .rcb-rarity-unique { border-color: #7e338c; }
+.redcrown-bestiary .rcb-rarity-unique .rcb-rarity-tag { color: #d17ee0; }
+
+.redcrown-bestiary .rcb-traits-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.redcrown-bestiary .rcb-trait-pill {
+  padding: 0.14rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rcb-text-primary);
+  background: rgba(105, 28, 32, 0.55);
+  border: 1px solid rgba(200, 169, 110, 0.45);
+  border-radius: 1px;
+}
+
+.redcrown-bestiary .rcb-trait-size {
+  background: rgba(45, 72, 54, 0.55);
+}
+
+.redcrown-bestiary .rcb-gm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--rcb-border-subtle);
+}
+
+.redcrown-bestiary .rcb-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 26px;
+  padding: 0 0.5rem;
+  background: rgba(20, 17, 14, 0.85);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  color: var(--rcb-text-body);
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.redcrown-bestiary .rcb-tool-btn:hover {
+  border-color: var(--rcb-gold);
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-bestiary .rcb-tool-btn.is-revealed {
+  border-color: var(--rcb-gold);
+  color: var(--rcb-gold);
+  background: rgba(200, 169, 110, 0.12);
+}
+
+.redcrown-bestiary .rcb-tool-danger:hover {
+  border-color: var(--rcb-crimson-bright);
+  color: #ff8c92;
+}
+
+.redcrown-bestiary .rcb-portrait-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 270px;
+  margin: 0.1rem 0;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.redcrown-bestiary .rcb-portrait-aura {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 52%, rgba(164, 126, 76, 0.18) 0%, transparent 66%);
+  pointer-events: none;
+}
+
+.redcrown-bestiary .rcb-portrait-img {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: none;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85));
+  -webkit-mask-image: radial-gradient(ellipse 84% 86% at 50% 48%, #000 68%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 86% at 50% 48%, #000 68%, transparent 100%);
+}
+
+/* ==========================================================================
+   Stat Block Cards (Blocks 1–8)
+   ========================================================================== */
+
+.redcrown-bestiary .rcb-focal-blocks,
+.redcrown-bestiary .rcb-stats-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.redcrown-bestiary .rcb-block-card {
+  background: var(--rcb-bg-card);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  padding: 0.6rem 0.7rem;
+}
+
+.redcrown-bestiary .rcb-block-card.is-unlocked {
+  border-color: var(--rcb-border-brass);
+  box-shadow: inset 0 1px 0 rgba(200, 169, 110, 0.12);
+}
+
+.redcrown-bestiary .rcb-mode-gm .rcb-block-card.is-locked {
+  border-style: dashed;
+  opacity: 0.82;
+}
+
+.redcrown-bestiary .rcb-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(200, 169, 110, 0.16);
+}
+
+.redcrown-bestiary .rcb-block-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--rcb-font-display);
+  font-size: 1.02rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-block-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  font-family: var(--rcb-font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--rcb-text-primary);
+  background: rgba(158, 35, 41, 0.65);
+  border: 1px solid var(--rcb-border-brass);
+  border-radius: 2px;
+}
+
+.redcrown-bestiary .rcb-lock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  background: rgba(10, 9, 8, 0.75);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  color: var(--rcb-text-muted);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.redcrown-bestiary .rcb-lock-btn.is-unlocked {
+  color: var(--rcb-gold);
+  border-color: var(--rcb-gold);
+  background: rgba(200, 169, 110, 0.14);
+}
+
+.redcrown-bestiary .rcb-locked-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  color: var(--rcb-text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Block 1: Vitals */
+.redcrown-bestiary .rcb-vitals-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.redcrown-bestiary .rcb-ac-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  background: rgba(10, 9, 8, 0.75);
+  border: 1px solid var(--rcb-border-brass);
+  border-radius: 2px;
+}
+
+.redcrown-bestiary .rcb-vital-icon {
+  font-size: 1.3rem;
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-vital-data {
+  display: flex;
+  flex-direction: column;
+}
+
+.redcrown-bestiary .rcb-vital-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rcb-text-muted);
+}
+
+.redcrown-bestiary .rcb-vital-value {
+  font-family: var(--rcb-font-display);
+  font-size: 1.45rem;
+  color: var(--rcb-text-primary);
+  line-height: 1;
+}
+
+.redcrown-bestiary .rcb-vital-note {
+  font-size: 0.72rem;
+  color: var(--rcb-text-muted);
+}
+
+.redcrown-bestiary .rcb-hp-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.redcrown-bestiary .rcb-hp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.redcrown-bestiary .rcb-hp-top .fa-heart {
+  color: var(--rcb-crimson-bright);
+  margin-right: 0.2rem;
+}
+
+.redcrown-bestiary .rcb-hp-numbers {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-bestiary .rcb-hp-input {
+  width: 58px;
+  height: 24px;
+  padding: 0 0.3rem;
+  text-align: center;
+  background: rgba(8, 7, 6, 0.9);
+  border: 1px solid var(--rcb-border-brass);
+  border-radius: 2px;
+  color: var(--rcb-text-primary);
+  font-weight: 700;
+}
+
+.redcrown-bestiary .rcb-hp-sep {
+  color: var(--rcb-text-muted);
+}
+
+.redcrown-bestiary .rcb-hp-temp {
+  color: #6bb5ff;
+  font-size: 0.8rem;
+}
+
+.redcrown-bestiary .rcb-hp-bar {
+  height: 7px;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(200, 169, 110, 0.25);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.redcrown-bestiary .rcb-hp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--rcb-crimson-dark) 0%, var(--rcb-crimson-bright) 100%);
+  transition: width 0.25s ease;
+}
+
+/* Block 2: IWR Chips */
+.redcrown-bestiary .rcb-iwr-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.redcrown-bestiary .rcb-iwr-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.redcrown-bestiary .rcb-iwr-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.redcrown-bestiary .rcb-iwr-label-weak { color: #e26d6d; }
+.redcrown-bestiary .rcb-iwr-label-res { color: #d8b56d; }
+.redcrown-bestiary .rcb-iwr-label-imm { color: #a799d8; }
+
+.redcrown-bestiary .rcb-chip-wrap,
+.redcrown-bestiary .rcb-senses-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.redcrown-bestiary .rcb-iwr-chip,
+.redcrown-bestiary .rcb-info-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.5rem;
+  font-size: 0.78rem;
+  background: rgba(12, 10, 9, 0.85);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-bestiary .rcb-chip-weak {
+  border-color: rgba(201, 51, 59, 0.65);
+  background: rgba(110, 20, 24, 0.32);
+}
+
+.redcrown-bestiary .rcb-chip-res {
+  border-color: rgba(200, 169, 110, 0.55);
+  background: rgba(84, 66, 36, 0.28);
+}
+
+.redcrown-bestiary .rcb-chip-imm {
+  border-color: rgba(140, 122, 198, 0.55);
+  background: rgba(60, 48, 96, 0.3);
+}
+
+.redcrown-bestiary .rcb-chip-accent {
+  border-color: var(--rcb-border-brass);
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .is-redacted {
+  opacity: 0.45;
+  text-decoration: line-through;
+  border-style: dashed !important;
+}
+
+.redcrown-bestiary .rcb-redact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.15rem;
+  border: none;
+  background: transparent;
+  color: var(--rcb-text-muted);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.redcrown-bestiary .rcb-redact-btn:hover {
+  color: var(--rcb-gold);
+}
+
+/* ==========================================================================
+   GM Recall Knowledge Bar
+   ========================================================================== */
+
+.redcrown-bestiary .rcb-rk-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.65rem 0.75rem;
+  background: linear-gradient(180deg, rgba(44, 16, 18, 0.42) 0%, rgba(18, 13, 12, 0.9) 100%);
+  border: 1px solid rgba(158, 35, 41, 0.6);
+  border-radius: 2px;
+}
+
+.redcrown-bestiary .rcb-rk-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+.redcrown-bestiary .rcb-rk-heading {
+  font-family: var(--rcb-font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rcb-text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.redcrown-bestiary .rcb-rk-dc-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.redcrown-bestiary .rcb-dc-pill {
+  padding: 0.12rem 0.4rem;
+  font-size: 0.73rem;
+  background: rgba(10, 9, 8, 0.8);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  color: var(--rcb-text-body);
+}
+
+.redcrown-bestiary .rcb-dc-base {
+  border-color: var(--rcb-gold);
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-dc-cap-tag {
+  font-size: 0.68rem;
+  font-style: italic;
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-rk-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.redcrown-bestiary .rcb-rk-quick-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.redcrown-bestiary .rcb-btn-primary,
+.redcrown-bestiary .rcb-btn-secondary,
+.redcrown-bestiary .rcb-btn-skill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.redcrown-bestiary .rcb-btn-primary {
+  background: linear-gradient(180deg, var(--rcb-crimson) 0%, var(--rcb-crimson-dark) 100%);
+  border: 1px solid var(--rcb-crimson-bright);
+  color: #fff;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.redcrown-bestiary .rcb-btn-primary:hover {
+  background: linear-gradient(180deg, var(--rcb-crimson-bright) 0%, var(--rcb-crimson) 100%);
+}
+
+.redcrown-bestiary .rcb-btn-secondary {
+  background: rgba(24, 20, 16, 0.9);
+  border: 1px solid var(--rcb-border-brass);
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-btn-secondary:hover {
+  color: var(--rcb-text-primary);
+  border-color: var(--rcb-border-bright);
+}
+
+.redcrown-bestiary .rcb-btn-skill {
+  padding: 0.22rem 0.5rem;
+  font-size: 0.73rem;
+  background: rgba(14, 12, 10, 0.85);
+  border: 1px solid var(--rcb-border-subtle);
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-bestiary .rcb-btn-skill:hover {
+  border-color: var(--rcb-gold);
+  background: rgba(200, 169, 110, 0.14);
+}
+
+.redcrown-bestiary .rcb-btn-lore {
+  color: var(--rcb-gold);
+}
+
+/* ==========================================================================
+   Right Column: Two Tabs (Statistics Blocks 3–8 | Lore)
+   ========================================================================== */
+
+.redcrown-bestiary .rcb-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--rcb-border-brass);
+  background: rgba(12, 10, 9, 0.95);
+  flex-shrink: 0;
+}
+
+.redcrown-bestiary .rcb-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.5rem;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--rcb-text-muted);
+  font-family: var(--rcb-font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.redcrown-bestiary .rcb-tab-btn:hover {
+  color: var(--rcb-text-primary);
+  background: rgba(200, 169, 110, 0.06);
+}
+
+.redcrown-bestiary .rcb-tab-btn.is-active {
+  color: var(--rcb-text-primary);
+  border-bottom-color: var(--rcb-crimson-bright);
+  background: linear-gradient(180deg, rgba(158, 35, 41, 0.16) 0%, rgba(200, 169, 110, 0.08) 100%);
+}
+
+.redcrown-bestiary .rcb-right-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0.85rem 0.9rem 1.25rem;
+}
+
+.redcrown-bestiary .rcb-saves-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.45rem;
+}
+
+.redcrown-bestiary .rcb-abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.3rem;
+}
+
+.redcrown-bestiary .rcb-stat-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.35rem 0.25rem;
+  background: rgba(10, 9, 8, 0.78);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  text-align: center;
+}
+
+.redcrown-bestiary .rcb-stat-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rcb-text-muted);
+}
+
+.redcrown-bestiary .rcb-stat-val {
+  font-family: var(--rcb-font-display);
+  font-size: 1.2rem;
+  color: var(--rcb-text-primary);
+  line-height: 1.1;
+}
+
+.redcrown-bestiary .rcb-block-footnote {
+  margin: 0.4rem 0 0;
+  font-size: 0.76rem;
+  color: var(--rcb-text-muted);
+}
+
+.redcrown-bestiary .rcb-none-text {
+  margin: 0;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--rcb-text-muted);
+}
+
+.redcrown-bestiary .rcb-abilities-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.redcrown-bestiary .rcb-sub-heading {
+  margin: 0 0 0.35rem;
+  font-family: var(--rcb-font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rcb-gold-dim);
+  border-bottom: 1px solid rgba(200, 169, 110, 0.14);
+  padding-bottom: 0.15rem;
+}
+
+.redcrown-bestiary .rcb-ability-entry,
+.redcrown-bestiary .rcb-spell-entry {
+  padding: 0.38rem 0.5rem;
+  margin-bottom: 0.3rem;
+  background: rgba(10, 9, 8, 0.72);
+  border: 1px solid rgba(200, 169, 110, 0.16);
+  border-radius: 2px;
+}
+
+.redcrown-bestiary .rcb-ability-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.redcrown-bestiary .rcb-ability-collapsible > summary {
+  cursor: pointer;
+}
+
+.redcrown-bestiary .rcb-ability-collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+
+.redcrown-bestiary .rcb-ability-name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.84rem;
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-bestiary .rcb-glyph,
+.rcb-chat-card .rcb-glyph {
+  font-size: 0.95em;
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-strike-kind {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-strike-bonus {
+  color: #e28b52;
+  font-weight: 700;
+}
+
+.redcrown-bestiary .rcb-strike-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  color: var(--rcb-text-body);
+}
+
+.redcrown-bestiary .rcb-inline-traits {
+  color: var(--rcb-text-muted);
+  font-style: italic;
+}
+
+.redcrown-bestiary .rcb-ability-desc {
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid rgba(200, 169, 110, 0.12);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--rcb-text-body);
+}
+
+.redcrown-bestiary .rcb-ability-desc p:last-child {
+  margin-bottom: 0;
+}
+
+.redcrown-bestiary .rcb-spell-meta {
+  font-size: 0.74rem;
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-spell-list {
+  list-style: none;
+  margin: 0.3rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.redcrown-bestiary .rcb-spell-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  padding: 0.15rem 0.25rem;
+}
+
+.redcrown-bestiary .rcb-spell-rank {
+  min-width: 56px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--rcb-gold-dim);
+}
+
+.redcrown-bestiary .rcb-spell-name {
+  flex: 1 1 auto;
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-bestiary .rcb-spell-uses {
+  color: var(--rcb-text-muted);
+}
+
+/* ==========================================================================
+   Lore Tab (Witcher 3 Right-Hand Scroll Aesthetic)
+   ========================================================================== */
+
+.redcrown-bestiary .rcb-lore-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.redcrown-bestiary .rcb-lore-gm-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.redcrown-bestiary .rcb-lore-header h3 {
+  margin: 0;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--rcb-border-brass);
+  font-family: var(--rcb-font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-bestiary .rcb-epigraph {
+  margin: 0;
+  padding: 0.55rem 0.75rem;
+  border-left: 2px solid var(--rcb-gold);
+  background: rgba(200, 169, 110, 0.06);
+  font-style: italic;
+  color: var(--rcb-text-primary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.redcrown-bestiary .rcb-epigraph p {
+  margin: 0 0 0.25rem;
+}
+
+.redcrown-bestiary .rcb-epigraph cite {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--rcb-gold);
+  font-style: normal;
+}
+
+.redcrown-bestiary .rcb-lore-body {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--rcb-text-body);
+}
+
+.redcrown-bestiary .rcb-lore-locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--rcb-text-muted);
+  border: 1px dashed var(--rcb-border-subtle);
+}
+
+.redcrown-bestiary .rcb-lore-locked i {
+  font-size: 2rem;
+  color: var(--rcb-gold-dim);
+}
+
+.redcrown-bestiary .rcb-gm-notes-box {
+  margin-top: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  background: rgba(79, 17, 21, 0.24);
+  border: 1px dashed rgba(201, 51, 59, 0.55);
+  border-radius: 2px;
+}
+
+.redcrown-bestiary .rcb-gm-notes-box header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e68a8e;
+}
+
+.redcrown-bestiary .rcb-gm-notes-body {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--rcb-text-body);
+}
+
+/* ==========================================================================
+   Empty State & Drag-Drop Overlay
+   ========================================================================== */
+
+.redcrown-bestiary .rcb-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 420px;
+  gap: 0.65rem;
+  color: var(--rcb-text-muted);
+}
+
+.redcrown-bestiary .rcb-empty-emblem {
+  width: 72px;
+  height: 72px;
+  opacity: 0.45;
+  border: none;
+}
+
+.redcrown-bestiary .rcb-empty-state h2 {
+  margin: 0;
+  border: none;
+  font-family: var(--rcb-font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .rcb-drop-overlay {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(10, 9, 8, 0.82);
+  border: 2px dashed var(--rcb-gold);
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.redcrown-bestiary.rcb-dragover .rcb-drop-overlay {
+  display: flex;
+}
+
+.redcrown-bestiary .rcb-drop-overlay-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--rcb-gold);
+  font-family: var(--rcb-font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.redcrown-bestiary .rcb-drop-overlay-inner i {
+  font-size: 2.5rem;
+}
+
+/* ==========================================================================
+   Sub-Dialogs (Lore Editor & RK Config)
+   ========================================================================== */
+
+.redcrown-dialog .window-content {
+  padding: 0.9rem 1rem;
+  overflow-y: auto;
+}
+
+.redcrown-dialog .rcb-dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.redcrown-dialog .rcb-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.redcrown-dialog .rcb-form-group label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--rcb-gold);
+}
+
+.redcrown-dialog .rcb-form-group input[type="text"],
+.redcrown-dialog .rcb-form-group input[type="number"],
+.redcrown-dialog .rcb-form-group textarea {
+  width: 100%;
+  padding: 0.4rem 0.55rem;
+  background: rgba(10, 9, 8, 0.85);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  color: var(--rcb-text-primary);
+}
+
+.redcrown-dialog .rcb-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.redcrown-dialog .rcb-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  color: var(--rcb-text-primary);
+  cursor: pointer;
+}
+
+.redcrown-dialog .rcb-editor-group prose-mirror {
+  min-height: 145px;
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  background: rgba(10, 9, 8, 0.8);
+}
+
+.redcrown-dialog .rcb-rk-preview-banner {
+  padding: 0.55rem 0.7rem;
+  background: rgba(158, 35, 41, 0.2);
+  border: 1px solid rgba(200, 169, 110, 0.35);
+  border-radius: 2px;
+  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.redcrown-dialog .rcb-skill-checkboxes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.35rem;
+}
+
+.redcrown-dialog .rcb-checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.5rem;
+  background: rgba(12, 10, 9, 0.8);
+  border: 1px solid var(--rcb-border-subtle);
+  border-radius: 2px;
+  font-size: 0.8rem;
+  color: var(--rcb-text-primary);
+  cursor: pointer;
+}
+
+.redcrown-dialog .rcb-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rcb-border-subtle);
+}
+
+/* ==========================================================================
+   Chat Prompt Card (.rcb-chat-card)
+   ========================================================================== */
+
+.rcb-chat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.6rem;
+  background: linear-gradient(180deg, #171310 0%, #0e0c0a 100%);
+  border: 1px solid rgba(200, 169, 110, 0.5);
+  border-radius: 3px;
+  color: #e4dccd;
+}
+
+.rcb-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(200, 169, 110, 0.25);
+}
+
+.rcb-chat-thumb {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border: 1px solid rgba(200, 169, 110, 0.55);
+  border-radius: 2px;
+  background: #090807;
+}
+
+.rcb-chat-title {
+  margin: 0;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #f0e6d2;
+}
+
+.rcb-chat-subtitle {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #b79c68;
+}
+
+.rcb-chat-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.rcb-chat-skill-row,
+.rcb-chat-lore-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.rcb-chat-check-wrap {
+  flex: 1 1 auto;
+}
+
+.rcb-chat-check-wrap a.inline-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.3rem 0.5rem;
+  background: rgba(158, 35, 41, 0.55);
+  border: 1px solid rgba(200, 169, 110, 0.5);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rcb-chat-lore-btn {
+  flex: 1 1 115px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.32rem 0.5rem;
+  background: rgba(34, 27, 20, 0.95);
+  border: 1px solid rgba(200, 169, 110, 0.45);
+  border-radius: 2px;
+  color: #e6cf9c;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rcb-chat-lore-btn:hover {
+  background: rgba(200, 169, 110, 0.2);
+  color: #fff;
+}
+
+.rcb-chat-gm-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed rgba(200, 169, 110, 0.3);
+  font-size: 0.76rem;
+  color: #cfc6b6;
+}
+
+.rcb-chat-gm-dcs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  color: #d6ba7d;
+}
+
+.rcb-chat-outcomes summary {
+  cursor: pointer;
+  color: #c8a96e;
+  font-weight: 600;
+}
+
+.rcb-chat-outcomes ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.rcb-chat-open-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.5rem;
+  background: rgba(158, 35, 41, 0.4);
+  border: 1px solid rgba(201, 51, 59, 0.65);
+  border-radius: 2px;
+  color: #f5e9dc;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rcb-chat-open-btn:hover {
+  background: rgba(158, 35, 41, 0.75);
+}

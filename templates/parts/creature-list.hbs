@@ -1,0 +1,83 @@
+<div class="rcb-list-scroll">
+  {{#if hasFilteredEntries}}
+    {{#each categories as |cat|}}
+      <div class="rcb-category-group {{#if cat.collapsed}}is-collapsed{{/if}}">
+        <button
+          type="button"
+          class="rcb-category-header"
+          data-action="toggleCategory"
+          data-category-key="{{cat.key}}"
+        >
+          <span class="rcb-category-title">
+            <span class="rcb-category-pip"></span>
+            {{cat.name}}
+          </span>
+          <span class="rcb-category-meta">
+            <span class="rcb-category-count">{{cat.count}}</span>
+            <i class="fa-solid {{#if cat.collapsed}}fa-caret-down{{else}}fa-caret-up{{/if}}"></i>
+          </span>
+        </button>
+
+        {{#unless cat.collapsed}}
+          <ul class="rcb-creature-list">
+            {{#each cat.entries as |entry|}}
+              <li
+                class="rcb-creature-row {{#if entry.selected}}is-selected{{/if}} {{#unless entry.discovered}}is-undiscovered{{/unless}}"
+                data-action="selectCreature"
+                data-entry-id="{{entry.id}}"
+              >
+                <div class="rcb-row-thumb">
+                  <img src="{{entry.img}}" alt="{{entry.displayName}}" loading="lazy" />
+                </div>
+
+                <div class="rcb-row-info">
+                  <span class="rcb-row-name">{{entry.displayName}}</span>
+                  {{#if entry.aliasHint}}
+                    <span class="rcb-row-alias">({{entry.aliasHint}})</span>
+                  {{/if}}
+                </div>
+
+                <div class="rcb-row-badges">
+                  <span
+                    class="rcb-progress-chip"
+                    title="{{localize 'REDCROWN_BESTIARY.Identity.BlocksUnlocked' unlocked=entry.unlockedCount total=entry.totalBlocks}}"
+                  >{{entry.unlockedCount}}/{{entry.totalBlocks}}</span>
+
+                  {{#if ../../isGMView}}
+                    <button
+                      type="button"
+                      class="rcb-icon-btn rcb-row-eye {{#if entry.discovered}}is-revealed{{/if}}"
+                      data-action="toggleVisibility"
+                      data-entry-id="{{entry.id}}"
+                      data-field="discovered"
+                      title="{{#if entry.discovered}}{{localize 'REDCROWN_BESTIARY.Identity.Discovered'}}{{else}}{{localize 'REDCROWN_BESTIARY.Identity.HiddenFromPlayers'}}{{/if}}"
+                    >
+                      <i class="fa-solid {{#if entry.discovered}}fa-eye{{else}}fa-eye-slash{{/if}}"></i>
+                    </button>
+                  {{/if}}
+                </div>
+              </li>
+            {{/each}}
+          </ul>
+        {{/unless}}
+      </div>
+    {{/each}}
+  {{else}}
+    <div class="rcb-list-empty">
+      {{#if hasAnyEntries}}
+        <p>No matching creatures.</p>
+      {{else if isGM}}
+        <p>{{localize "REDCROWN_BESTIARY.Header.DropHint"}}</p>
+      {{else}}
+        <p>{{localize "REDCROWN_BESTIARY.Empty.NoEntriesPlayer"}}</p>
+      {{/if}}
+    </div>
+  {{/if}}
+</div>
+
+{{#if isGMView}}
+  <footer class="rcb-list-footer">
+    <i class="fa-solid fa-hand-holding-medical"></i>
+    <span>{{localize "REDCROWN_BESTIARY.Header.DropHint"}}</span>
+  </footer>
+{{/if}}

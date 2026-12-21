@@ -1,0 +1,439 @@
+<div class="rcb-center-inner">
+  {{!-- Creature Identity Header --}}
+  <header class="rcb-identity-header">
+    <div class="rcb-identity-top">
+      <div class="rcb-name-block">
+        <h2 class="rcb-creature-name">
+          {{selected.name}}
+          {{#if isGMView}}
+            <button
+              type="button"
+              class="rcb-inline-eye {{#if selected.visibility.nameRevealed}}is-revealed{{/if}}"
+              data-action="toggleVisibility"
+              data-entry-id="{{selected.id}}"
+              data-field="nameRevealed"
+              title="{{#if selected.visibility.nameRevealed}}{{localize 'REDCROWN_BESTIARY.Identity.NameRevealed'}}{{else}}{{localize 'REDCROWN_BESTIARY.Identity.NameHidden'}}{{/if}}"
+            >
+              <i class="fa-solid {{#if selected.visibility.nameRevealed}}fa-eye{{else}}fa-eye-slash{{/if}}"></i>
+            </button>
+          {{/if}}
+        </h2>
+
+        {{#if isGMView}}
+          {{#unless selected.visibility.nameRevealed}}
+            <div class="rcb-masked-subtitle">
+              Shown to players as: <em>{{selected.maskedName}}</em>
+            </div>
+          {{/unless}}
+        {{/if}}
+      </div>
+
+      {{#if selected.hasLevel}}
+        <div class="rcb-level-badge {{#if selected.rarity}}rcb-rarity-{{selected.rarity}}{{/if}}">
+          <span class="rcb-level-num">{{localize "REDCROWN_BESTIARY.Identity.Level" level=selected.level}}</span>
+          {{#if selected.rarityLabel}}
+            <span class="rcb-rarity-tag">{{selected.rarityLabel}}</span>
+          {{/if}}
+        </div>
+      {{/if}}
+    </div>
+
+    {{!-- Traits Row --}}
+    <div class="rcb-traits-bar">
+      {{#if selected.sizeLabel}}
+        <span class="rcb-trait-pill rcb-trait-size">{{selected.sizeLabel}}</span>
+      {{/if}}
+      {{#each selected.traits as |trait|}}
+        <span class="rcb-trait-pill">{{trait}}</span>
+      {{/each}}
+
+      {{#if isGMView}}
+        <button
+          type="button"
+          class="rcb-inline-eye {{#if selected.visibility.traitsRevealed}}is-revealed{{/if}}"
+          data-action="toggleVisibility"
+          data-entry-id="{{selected.id}}"
+          data-field="traitsRevealed"
+          title="{{#if selected.visibility.traitsRevealed}}{{localize 'REDCROWN_BESTIARY.Identity.TraitsRevealed'}}{{else}}{{localize 'REDCROWN_BESTIARY.Identity.TraitsHidden'}}{{/if}}"
+        >
+          <i class="fa-solid {{#if selected.visibility.traitsRevealed}}fa-tags{{else}}fa-eye-slash{{/if}}"></i>
+        </button>
+      {{/if}}
+    </div>
+
+    {{!-- GM Quick Management Strip --}}
+    {{#if isGMView}}
+      <div class="rcb-gm-toolbar">
+        <button
+          type="button"
+          class="rcb-tool-btn {{#if selected.visibility.discovered}}is-revealed{{/if}}"
+          data-action="toggleVisibility"
+          data-entry-id="{{selected.id}}"
+          data-field="discovered"
+          title="{{#if selected.visibility.discovered}}{{localize 'REDCROWN_BESTIARY.Identity.Discovered'}}{{else}}{{localize 'REDCROWN_BESTIARY.Identity.HiddenFromPlayers'}}{{/if}}"
+        >
+          <i class="fa-solid {{#if selected.visibility.discovered}}fa-eye{{else}}fa-eye-slash{{/if}}"></i>
+          <span>{{#if selected.visibility.discovered}}Visible{{else}}Hidden{{/if}}</span>
+        </button>
+
+        <button
+          type="button"
+          class="rcb-tool-btn"
+          data-action="revealAllBlocks"
+          data-entry-id="{{selected.id}}"
+          title="{{localize 'REDCROWN_BESTIARY.Actions.RevealAll'}}"
+        >
+          <i class="fa-solid fa-lock-open"></i>
+        </button>
+
+        <button
+          type="button"
+          class="rcb-tool-btn"
+          data-action="lockAllBlocks"
+          data-entry-id="{{selected.id}}"
+          title="{{localize 'REDCROWN_BESTIARY.Actions.LockAll'}}"
+        >
+          <i class="fa-solid fa-lock"></i>
+        </button>
+
+        <button
+          type="button"
+          class="rcb-tool-btn"
+          data-action="openRKConfig"
+          data-entry-id="{{selected.id}}"
+          title="{{localize 'REDCROWN_BESTIARY.RecallKnowledge.Configure'}}"
+        >
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+
+        {{#if selected.hasSourceActor}}
+          <button
+            type="button"
+            class="rcb-tool-btn"
+            data-action="resyncCreature"
+            data-entry-id="{{selected.id}}"
+            title="{{localize 'REDCROWN_BESTIARY.Actions.Resync'}}"
+          >
+            <i class="fa-solid fa-arrows-rotate"></i>
+          </button>
+
+          <button
+            type="button"
+            class="rcb-tool-btn"
+            data-action="openSourceActor"
+            data-entry-id="{{selected.id}}"
+            title="Open Source Actor Sheet"
+          >
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </button>
+        {{/if}}
+
+        <button
+          type="button"
+          class="rcb-tool-btn rcb-tool-danger"
+          data-action="deleteCreature"
+          data-entry-id="{{selected.id}}"
+          title="{{localize 'REDCROWN_BESTIARY.Actions.Delete'}}"
+        >
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </div>
+    {{/if}}
+  </header>
+
+  {{!-- Centerpiece Portrait Showcase (Witcher Vignette Style) --}}
+  <div class="rcb-portrait-stage">
+    <div class="rcb-portrait-aura"></div>
+    <img class="rcb-portrait-img" src="{{selected.img}}" alt="{{selected.name}}" />
+  </div>
+
+  {{!-- Focal Shelf: Block 1 (Armor & Vitals) & Block 2 (Weakness & Resistance) --}}
+  <div class="rcb-focal-blocks">
+    {{!-- BLOCK 1: ARMOR & VITALS --}}
+    <article class="rcb-block-card rcb-block-vitals {{#if selected.blocks.1.unlocked}}is-unlocked{{else}}is-locked{{/if}}">
+      <header class="rcb-block-header">
+        <span class="rcb-block-title">
+          <span class="rcb-block-num">1</span>
+          {{localize "REDCROWN_BESTIARY.Blocks.1.Title"}}
+        </span>
+
+        {{#if isGMView}}
+          <button
+            type="button"
+            class="rcb-lock-btn {{#if selected.blocks.1.unlocked}}is-unlocked{{/if}}"
+            data-action="toggleBlock"
+            data-entry-id="{{selected.id}}"
+            data-block="1"
+            title="{{#if selected.blocks.1.unlocked}}{{localize 'REDCROWN_BESTIARY.Blocks.LockBlock'}}{{else}}{{localize 'REDCROWN_BESTIARY.Blocks.UnlockBlock'}}{{/if}}"
+          >
+            <i class="fa-solid {{#if selected.blocks.1.unlocked}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
+          </button>
+        {{/if}}
+      </header>
+
+      {{#if selected.blocks.1.showContent}}
+        <div class="rcb-vitals-grid">
+          <div class="rcb-ac-box">
+            <i class="fa-solid fa-shield-halved rcb-vital-icon"></i>
+            <div class="rcb-vital-data">
+              <span class="rcb-vital-label">{{localize "REDCROWN_BESTIARY.Stats.AC"}}</span>
+              <span class="rcb-vital-value">{{selected.blocks.1.ac.value}}</span>
+              {{#if selected.blocks.1.ac.details}}
+                <span class="rcb-vital-note">{{selected.blocks.1.ac.details}}</span>
+              {{/if}}
+            </div>
+          </div>
+
+          <div class="rcb-hp-box">
+            <div class="rcb-hp-top">
+              <span class="rcb-vital-label">
+                <i class="fa-solid fa-heart"></i>
+                {{localize "REDCROWN_BESTIARY.Stats.HP"}}
+              </span>
+              <div class="rcb-hp-numbers">
+                {{#if isGMView}}
+                  <input
+                    type="number"
+                    class="rcb-hp-input"
+                    data-entry-id="{{selected.id}}"
+                    value="{{selected.blocks.1.hp.value}}"
+                    min="0"
+                    aria-label="{{localize 'REDCROWN_BESTIARY.Stats.CurrentHP'}}"
+                  />
+                {{else}}
+                  <span class="rcb-hp-current">{{selected.blocks.1.hp.value}}</span>
+                {{/if}}
+                <span class="rcb-hp-sep">/</span>
+                <span class="rcb-hp-max">{{selected.blocks.1.hp.max}}</span>
+                {{#if selected.blocks.1.hp.temp}}
+                  <span class="rcb-hp-temp">(+{{selected.blocks.1.hp.temp}})</span>
+                {{/if}}
+              </div>
+            </div>
+
+            <div class="rcb-hp-bar">
+              <div class="rcb-hp-bar-fill" style="width: {{selected.blocks.1.hp.pct}}%;"></div>
+            </div>
+
+            {{#if selected.blocks.1.hp.details}}
+              <span class="rcb-vital-note">{{selected.blocks.1.hp.details}}</span>
+            {{/if}}
+          </div>
+        </div>
+      {{else}}
+        <div class="rcb-locked-placeholder">
+          <i class="fa-solid fa-lock"></i>
+          <span>{{localize "REDCROWN_BESTIARY.Blocks.Locked"}}</span>
+        </div>
+      {{/if}}
+    </article>
+
+    {{!-- BLOCK 2: WEAKNESS & RESISTANCE (Witcher "VULNERABLE AGAINST" Inspired) --}}
+    <article class="rcb-block-card rcb-block-iwr {{#if selected.blocks.2.unlocked}}is-unlocked{{else}}is-locked{{/if}}">
+      <header class="rcb-block-header">
+        <span class="rcb-block-title">
+          <span class="rcb-block-num">2</span>
+          {{localize "REDCROWN_BESTIARY.Blocks.2.Title"}}
+        </span>
+
+        {{#if isGMView}}
+          <button
+            type="button"
+            class="rcb-lock-btn {{#if selected.blocks.2.unlocked}}is-unlocked{{/if}}"
+            data-action="toggleBlock"
+            data-entry-id="{{selected.id}}"
+            data-block="2"
+            title="{{#if selected.blocks.2.unlocked}}{{localize 'REDCROWN_BESTIARY.Blocks.LockBlock'}}{{else}}{{localize 'REDCROWN_BESTIARY.Blocks.UnlockBlock'}}{{/if}}"
+          >
+            <i class="fa-solid {{#if selected.blocks.2.unlocked}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
+          </button>
+        {{/if}}
+      </header>
+
+      {{#if selected.blocks.2.showContent}}
+        {{#if selected.blocks.2.hasAny}}
+          <div class="rcb-iwr-sections">
+            {{#if selected.blocks.2.weaknesses.length}}
+              <div class="rcb-iwr-group">
+                <span class="rcb-iwr-label rcb-iwr-label-weak">{{localize "REDCROWN_BESTIARY.Stats.Weaknesses"}}</span>
+                <div class="rcb-chip-wrap">
+                  {{#each selected.blocks.2.weaknesses as |w|}}
+                    <span class="rcb-iwr-chip rcb-chip-weak {{#if w.hidden}}is-redacted{{/if}}">
+                      <i class="fa-solid fa-burst"></i>
+                      <span>{{w.label}} <strong>{{w.value}}</strong></span>
+                      {{#if w.exceptionsText}}
+                        <small>({{localize "REDCROWN_BESTIARY.Stats.Except"}} {{w.exceptionsText}})</small>
+                      {{/if}}
+                      {{#if ../../isGMView}}
+                        <button
+                          type="button"
+                          class="rcb-redact-btn"
+                          data-action="toggleSubItem"
+                          data-entry-id="{{../../selected.id}}"
+                          data-block="2"
+                          data-collection="weaknesses"
+                          data-item-id="{{w.id}}"
+                          title="{{#if w.hidden}}{{localize 'REDCROWN_BESTIARY.Blocks.ShowItem'}}{{else}}{{localize 'REDCROWN_BESTIARY.Blocks.HideItem'}}{{/if}}"
+                        >
+                          <i class="fa-solid {{#if w.hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i>
+                        </button>
+                      {{/if}}
+                    </span>
+                  {{/each}}
+                </div>
+              </div>
+            {{/if}}
+
+            {{#if selected.blocks.2.resistances.length}}
+              <div class="rcb-iwr-group">
+                <span class="rcb-iwr-label rcb-iwr-label-res">{{localize "REDCROWN_BESTIARY.Stats.Resistances"}}</span>
+                <div class="rcb-chip-wrap">
+                  {{#each selected.blocks.2.resistances as |r|}}
+                    <span class="rcb-iwr-chip rcb-chip-res {{#if r.hidden}}is-redacted{{/if}}">
+                      <i class="fa-solid fa-shield"></i>
+                      <span>{{r.label}} <strong>{{r.value}}</strong></span>
+                      {{#if r.exceptionsText}}
+                        <small>({{localize "REDCROWN_BESTIARY.Stats.Except"}} {{r.exceptionsText}})</small>
+                      {{/if}}
+                      {{#if r.doubleVsText}}
+                        <small>({{localize "REDCROWN_BESTIARY.Stats.DoubleVs"}} {{r.doubleVsText}})</small>
+                      {{/if}}
+                      {{#if ../../isGMView}}
+                        <button
+                          type="button"
+                          class="rcb-redact-btn"
+                          data-action="toggleSubItem"
+                          data-entry-id="{{../../selected.id}}"
+                          data-block="2"
+                          data-collection="resistances"
+                          data-item-id="{{r.id}}"
+                          title="{{#if r.hidden}}{{localize 'REDCROWN_BESTIARY.Blocks.ShowItem'}}{{else}}{{localize 'REDCROWN_BESTIARY.Blocks.HideItem'}}{{/if}}"
+                        >
+                          <i class="fa-solid {{#if r.hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i>
+                        </button>
+                      {{/if}}
+                    </span>
+                  {{/each}}
+                </div>
+              </div>
+            {{/if}}
+
+            {{#if selected.blocks.2.immunities.length}}
+              <div class="rcb-iwr-group">
+                <span class="rcb-iwr-label rcb-iwr-label-imm">{{localize "REDCROWN_BESTIARY.Stats.Immunities"}}</span>
+                <div class="rcb-chip-wrap">
+                  {{#each selected.blocks.2.immunities as |im|}}
+                    <span class="rcb-iwr-chip rcb-chip-imm {{#if im.hidden}}is-redacted{{/if}}">
+                      <i class="fa-solid fa-ban"></i>
+                      <span>{{im.label}}</span>
+                      {{#if im.exceptionsText}}
+                        <small>({{localize "REDCROWN_BESTIARY.Stats.Except"}} {{im.exceptionsText}})</small>
+                      {{/if}}
+                      {{#if ../../isGMView}}
+                        <button
+                          type="button"
+                          class="rcb-redact-btn"
+                          data-action="toggleSubItem"
+                          data-entry-id="{{../../selected.id}}"
+                          data-block="2"
+                          data-collection="immunities"
+                          data-item-id="{{im.id}}"
+                          title="{{#if im.hidden}}{{localize 'REDCROWN_BESTIARY.Blocks.ShowItem'}}{{else}}{{localize 'REDCROWN_BESTIARY.Blocks.HideItem'}}{{/if}}"
+                        >
+                          <i class="fa-solid {{#if im.hidden}}fa-eye-slash{{else}}fa-eye{{/if}}"></i>
+                        </button>
+                      {{/if}}
+                    </span>
+                  {{/each}}
+                </div>
+              </div>
+            {{/if}}
+          </div>
+        {{else}}
+          <p class="rcb-none-text">{{localize "REDCROWN_BESTIARY.Stats.None"}}</p>
+        {{/if}}
+      {{else}}
+        <div class="rcb-locked-placeholder">
+          <i class="fa-solid fa-lock"></i>
+          <span>{{localize "REDCROWN_BESTIARY.Blocks.Locked"}}</span>
+        </div>
+      {{/if}}
+    </article>
+  </div>
+
+  {{!-- GM Recall Knowledge Roll Bar (GM View Only) --}}
+  {{#if isGMView}}
+    {{#if selected.rk}}
+      <section class="rcb-rk-bar">
+        <div class="rcb-rk-bar-head">
+          <span class="rcb-rk-heading">
+            <i class="fa-solid fa-dice-d20"></i>
+            {{localize "REDCROWN_BESTIARY.RecallKnowledge.Title"}}
+          </span>
+
+          <div class="rcb-rk-dc-summary">
+            <span class="rcb-dc-pill rcb-dc-base" title="Identifying Threats Base DC">
+              Base <strong>{{selected.rk.dcs.baseDC}}</strong>
+            </span>
+            <span class="rcb-dc-pill" title="Unspecific Lore (-2)">
+              Unspec <strong>{{selected.rk.dcs.unspecificLoreDC}}</strong>
+            </span>
+            <span class="rcb-dc-pill" title="Specific Lore (-5)">
+              Spec <strong>{{selected.rk.dcs.specificLoreDC}}</strong>
+            </span>
+            {{#if selected.rk.dcs.isCapped}}
+              <span class="rcb-dc-cap-tag">
+                {{localize "REDCROWN_BESTIARY.RecallKnowledge.CappedAt" rarity=selected.rk.rarityLabel cap=selected.rk.dcs.rarityCap}}
+              </span>
+            {{else if selected.rk.dcs.isCustom}}
+              <span class="rcb-dc-cap-tag">{{localize "REDCROWN_BESTIARY.RecallKnowledge.CustomOverride"}}</span>
+            {{/if}}
+          </div>
+        </div>
+
+        <div class="rcb-rk-buttons">
+          <button
+            type="button"
+            class="rcb-btn-primary"
+            data-action="sendRKPrompt"
+            data-entry-id="{{selected.id}}"
+          >
+            <i class="fa-solid fa-comment-dots"></i>
+            {{localize "REDCROWN_BESTIARY.RecallKnowledge.SendAll"}}
+          </button>
+
+          <div class="rcb-rk-quick-skills">
+            {{#each selected.rk.skills as |sk|}}
+              <button
+                type="button"
+                class="rcb-btn-skill"
+                data-action="sendRKPrompt"
+                data-entry-id="{{../selected.id}}"
+                data-skill="{{sk.slug}}"
+                title="Send {{sk.label}} check (DC {{../selected.rk.dcs.baseDC}}) to chat"
+              >{{sk.label}}</button>
+            {{/each}}
+
+            <button
+              type="button"
+              class="rcb-btn-skill rcb-btn-lore"
+              data-action="sendRKPrompt"
+              data-entry-id="{{selected.id}}"
+              data-skill="unspecific"
+              title="Send Unspecific Lore check (DC {{selected.rk.dcs.unspecificLoreDC}}) to chat"
+            >{{localize "REDCROWN_BESTIARY.RecallKnowledge.RollUnspecific"}}</button>
+
+            <button
+              type="button"
+              class="rcb-btn-skill rcb-btn-lore"
+              data-action="sendRKPrompt"
+              data-entry-id="{{selected.id}}"
+              data-skill="specific"
+              title="Send Specific Lore check (DC {{selected.rk.dcs.specificLoreDC}}) to chat"
+            >{{localize "REDCROWN_BESTIARY.RecallKnowledge.RollSpecific"}}</button>
+          </div>
+        </div>
+      </section>
+    {{/if}}
+  {{/if}}
+</div>

@@ -1,0 +1,172 @@
+{
+  "REDCROWN_BESTIARY": {
+    "Title": "Redcrown Bestiary",
+    "ShortTitle": "Bestiary",
+    "ToolHint": "Open Redcrown Bestiary",
+
+    "Header": {
+      "SearchPlaceholder": "Search creatures or traits...",
+      "ViewGM": "GM View",
+      "ViewPlayer": "Player Preview",
+      "FilterAll": "All",
+      "FilterDiscovered": "Discovered",
+      "FilterHidden": "Hidden",
+      "DropHint": "Drag & drop an NPC here to add",
+      "AddFromSheet": "Add to Bestiary",
+      "OpenInBestiary": "Open in Bestiary",
+      "ContextAdd": "Add to Redcrown Bestiary"
+    },
+
+    "Empty": {
+      "NoEntriesGM": "No creatures have been added to the Redcrown Bestiary yet.",
+      "NoEntriesGMHint": "Drag any PF2e NPC Actor onto this window, or click \"Add to Bestiary\" on an NPC sheet.",
+      "NoEntriesPlayer": "Your bestiary is currently empty.",
+      "NoEntriesPlayerHint": "Creatures you encounter and study will appear here once revealed by the GM.",
+      "SelectCreature": "Select a creature from the ledger to inspect its record."
+    },
+
+    "Identity": {
+      "UnknownCreature": "Unknown Creature",
+      "Level": "Level {level}",
+      "Discovered": "Visible to Players",
+      "HiddenFromPlayers": "Hidden from Players",
+      "NameRevealed": "Name Revealed",
+      "NameHidden": "Name Hidden (Showing Alias)",
+      "TraitsRevealed": "Traits Revealed",
+      "TraitsHidden": "Traits Hidden",
+      "LoreRevealed": "Lore Revealed",
+      "LoreHidden": "Lore Hidden",
+      "Uncategorized": "Uncategorized",
+      "BlocksUnlocked": "{unlocked}/{total} Blocks"
+    },
+
+    "Tabs": {
+      "Statistics": "Statistics",
+      "Lore": "Lore"
+    },
+
+    "Blocks": {
+      "1": { "Title": "Armor & Vitals", "Short": "Armor & Vitals" },
+      "2": { "Title": "Weakness & Resistance", "Short": "IWR" },
+      "3": { "Title": "Saving Throws", "Short": "Saves" },
+      "4": { "Title": "Movement", "Short": "Movement" },
+      "5": { "Title": "Modifiers", "Short": "Modifiers" },
+      "6": { "Title": "Perception & Senses", "Short": "Senses" },
+      "7": { "Title": "Skills", "Short": "Skills" },
+      "8": { "Title": "Abilities", "Short": "Abilities" },
+      "Locked": "Undiscovered",
+      "LockedHint": "Succeed on a Recall Knowledge check to unlock this block.",
+      "UnlockBlock": "Unlock Block for Players",
+      "LockBlock": "Lock Block from Players",
+      "HideItem": "Redact Entry from Players",
+      "ShowItem": "Restore Entry for Players",
+      "RedactedBadge": "Redacted"
+    },
+
+    "Stats": {
+      "AC": "AC",
+      "HP": "HP",
+      "CurrentHP": "Current",
+      "MaxHP": "Max",
+      "TempHP": "Temp",
+      "Immunities": "Immunities",
+      "Weaknesses": "Weaknesses",
+      "Resistances": "Resistances",
+      "None": "None",
+      "Except": "except",
+      "DoubleVs": "double vs.",
+      "Fortitude": "Fort",
+      "Reflex": "Ref",
+      "Will": "Will",
+      "Speed": "Speed",
+      "Perception": "Perception",
+      "Senses": "Senses",
+      "Strikes": "Strikes",
+      "Melee": "Melee",
+      "Ranged": "Ranged",
+      "Actions": "Actions",
+      "Reactions": "Reactions",
+      "Passives": "Passive Abilities",
+      "Spellcasting": "Spellcasting",
+      "SpellDC": "DC {dc}",
+      "SpellAttack": "Attack {attack}",
+      "Cantrips": "Cantrips",
+      "Rank": "Rank {rank}",
+      "STR": "STR",
+      "DEX": "DEX",
+      "CON": "CON",
+      "INT": "INT",
+      "WIS": "WIS",
+      "CHA": "CHA"
+    },
+
+    "Lore": {
+      "EditLore": "Edit Lore",
+      "Epigraph": "Opening Epigraph (Quote)",
+      "EpigraphAuthor": "Quote Attribution",
+      "GeneralLore": "General Lore",
+      "GMNotes": "GM Private Notes",
+      "GMNotesHint": "Strictly hidden from players — never synced to player clients.",
+      "LockedMessage": "No lore recalled yet. Succeed on a Recall Knowledge check to uncover this creature's behavior, origins, and known habits.",
+      "NoLoreWritten": "No lore has been recorded for this creature yet."
+    },
+
+    "RecallKnowledge": {
+      "Title": "Recall Knowledge",
+      "SendAll": "Send Prompt to Chat",
+      "Configure": "Configure RK",
+      "BaseDC": "Base DC",
+      "UnspecificLore": "Unspecific Lore",
+      "SpecificLore": "Specific Lore",
+      "CappedAt": "Capped ({rarity} max {cap})",
+      "CustomOverride": "Custom DC",
+      "ApplicableSkills": "Applicable Skills",
+      "ChatSubtitle": "Identifying Threats • Concentrate • Secret",
+      "RollSkill": "Roll {skill}",
+      "RollUnspecific": "Unspecific Lore (-2)",
+      "RollSpecific": "Specific Lore (-5)",
+      "ChooseLoreTitle": "Select Lore Skill",
+      "ChooseLorePrompt": "Choose which Lore skill to use for this {tier} Recall Knowledge check:",
+      "NoLoreSkills": "Your selected character has no Lore skills.",
+      "NoActor": "Select a token or assign a character before rolling Recall Knowledge.",
+      "OutcomesTitle": "Identifying Threats Outcomes (GM Reference)",
+      "CritSuccess": "Critical Success",
+      "CritSuccessDesc": "Reveal true name, traits, general lore + unlock 2 Stat Blocks of choice.",
+      "Success": "Success",
+      "SuccessDesc": "Reveal name, traits, general lore + unlock 1 Stat Block of choice.",
+      "Failure": "Failure",
+      "FailureDesc": "Reveal creature's name only (no blocks). May try again on later turns.",
+      "CritFailure": "Critical Failure",
+      "CritFailureDesc": "Learn nothing; cannot attempt further Recall Knowledge against this creature (or identical kinds) for the remainder of the encounter.",
+      "ConfigTitle": "Configure Recall Knowledge: {name}",
+      "SkillsLabel": "Applicable Standard Skills",
+      "UnspecificLoresLabel": "Suggested Unspecific Lores (comma-separated)",
+      "SpecificLoresLabel": "Suggested Specific Lores (comma-separated)",
+      "CustomDCLabel": "Override Base DC (leave blank for automatic Identifying Threats DC)",
+      "MaskedNameLabel": "Unrevealed Alias (shown before Name is revealed)",
+      "CategoryLabel": "Bestiary Category"
+    },
+
+    "Actions": {
+      "Save": "Save",
+      "Cancel": "Cancel",
+      "Resync": "Re-sync Stats from Source Actor",
+      "Delete": "Remove from Bestiary",
+      "DeleteConfirmTitle": "Remove Creature?",
+      "DeleteConfirmBody": "Remove <strong>{name}</strong> from the Redcrown Bestiary? (The original PF2e Actor will not be affected.)",
+      "RevealAll": "Reveal All Blocks",
+      "LockAll": "Lock All Blocks"
+    },
+
+    "Notifications": {
+      "Added": "Added {name} to the Redcrown Bestiary.",
+      "AlreadyExists": "{name} is already in the Redcrown Bestiary. Opening existing entry.",
+      "Resynced": "Re-synced stats for {name} from its source Actor.",
+      "SourceMissing": "Could not locate the source Actor for {name}.",
+      "OnlyNPCs": "Only PF2e NPC Actors can be added to the Redcrown Bestiary.",
+      "Deleted": "Removed {name} from the Redcrown Bestiary.",
+      "ChatSent": "Posted Recall Knowledge prompt for {name} to chat.",
+      "GMOnly": "Only the GM can perform this action."
+    }
+  }
+}

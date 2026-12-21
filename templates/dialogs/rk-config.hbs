@@ -1,0 +1,86 @@
+<div class="rcb-dialog-body">
+  {{#if missing}}
+    <p>Entry not found.</p>
+  {{else}}
+    <div class="rcb-rk-preview-banner">
+      <div>
+        <strong>{{name}}</strong> &bull; Level {{level}} ({{rarityLabel}})
+      </div>
+      <div class="rcb-rk-preview-dcs">
+        Auto DC: <strong>{{autoDCs.baseDC}}</strong>
+        {{#if autoDCs.isCapped}}
+          <em>({{localize "REDCROWN_BESTIARY.RecallKnowledge.CappedAt" rarity=rarityLabel cap=autoDCs.rarityCap}})</em>
+        {{/if}}
+        &bull; Unspec: <strong>{{autoDCs.unspecificLoreDC}}</strong>
+        &bull; Spec: <strong>{{autoDCs.specificLoreDC}}</strong>
+      </div>
+    </div>
+
+    <div class="rcb-form-grid-2">
+      <div class="rcb-form-group">
+        <label for="rcb-masked-name">{{localize "REDCROWN_BESTIARY.RecallKnowledge.MaskedNameLabel"}}</label>
+        <input id="rcb-masked-name" type="text" name="maskedName" value="{{maskedName}}" />
+      </div>
+
+      <div class="rcb-form-group">
+        <label for="rcb-category">{{localize "REDCROWN_BESTIARY.RecallKnowledge.CategoryLabel"}}</label>
+        <input id="rcb-category" type="text" name="category" value="{{category}}" />
+      </div>
+    </div>
+
+    <div class="rcb-form-group">
+      <label>{{localize "REDCROWN_BESTIARY.RecallKnowledge.SkillsLabel"}}</label>
+      <div class="rcb-skill-checkboxes">
+        {{#each skillOptions as |sk|}}
+          <label class="rcb-checkbox-pill">
+            <input type="checkbox" name="rkSkill" value="{{sk.slug}}" {{#if sk.checked}}checked{{/if}} />
+            <span>{{sk.label}}</span>
+          </label>
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="rcb-form-group">
+      <label for="rcb-unspec-lores">{{localize "REDCROWN_BESTIARY.RecallKnowledge.UnspecificLoresLabel"}}</label>
+      <input
+        id="rcb-unspec-lores"
+        type="text"
+        name="unspecificLores"
+        value="{{unspecificLoresText}}"
+        placeholder="Fiend Lore, Planar Lore"
+      />
+    </div>
+
+    <div class="rcb-form-group">
+      <label for="rcb-spec-lores">{{localize "REDCROWN_BESTIARY.RecallKnowledge.SpecificLoresLabel"}}</label>
+      <input
+        id="rcb-spec-lores"
+        type="text"
+        name="specificLores"
+        value="{{specificLoresText}}"
+        placeholder="Balor Lore"
+      />
+    </div>
+
+    <div class="rcb-form-group">
+      <label for="rcb-custom-dc">{{localize "REDCROWN_BESTIARY.RecallKnowledge.CustomDCLabel"}}</label>
+      <input
+        id="rcb-custom-dc"
+        type="number"
+        name="customBaseDC"
+        value="{{customBaseDC}}"
+        placeholder="{{autoDCs.baseDC}}"
+      />
+    </div>
+
+    <footer class="rcb-dialog-footer">
+      <button type="button" class="rcb-btn-secondary" data-action="cancel">
+        {{localize "REDCROWN_BESTIARY.Actions.Cancel"}}
+      </button>
+      <button type="submit" class="rcb-btn-primary">
+        <i class="fa-solid fa-floppy-disk"></i>
+        {{localize "REDCROWN_BESTIARY.Actions.Save"}}
+      </button>
+    </footer>
+  {{/if}}
+</div>

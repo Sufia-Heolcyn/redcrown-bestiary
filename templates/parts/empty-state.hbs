@@ -1,0 +1,13 @@
+<div class="rcb-empty-state">
+  <img class="rcb-empty-emblem" src="{{emblemImg}}" alt="" />
+
+  {{#if hasAnyEntries}}
+    <h2>{{localize "REDCROWN_BESTIARY.Empty.SelectCreature"}}</h2>
+  {{else if isGMView}}
+    <h2>{{localize "REDCROWN_BESTIARY.Empty.NoEntriesGM"}}</h2>
+    <p>{{localize "REDCROWN_BESTIARY.Empty.NoEntriesGMHint"}}</p>
+  {{else}}
+    <h2>{{localize "REDCROWN_BESTIARY.Empty.NoEntriesPlayer"}}</h2>
+    <p>{{localize "REDCROWN_BESTIARY.Empty.NoEntriesPlayerHint"}}</p>
+  {{/if}}
+</div>

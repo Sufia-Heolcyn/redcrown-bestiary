@@ -1,0 +1,61 @@
+<div class="rcb-dialog-body">
+  {{#if missing}}
+    <p>Entry not found.</p>
+  {{else}}
+    <div class="rcb-form-row rcb-checkbox-row">
+      <label class="rcb-checkbox-label">
+        <input type="checkbox" name="loreRevealed" {{#if loreRevealed}}checked{{/if}} />
+        <span>{{localize "REDCROWN_BESTIARY.Identity.LoreRevealed"}}</span>
+      </label>
+    </div>
+
+    <div class="rcb-form-group">
+      <label for="rcb-epigraph">{{localize "REDCROWN_BESTIARY.Lore.Epigraph"}}</label>
+      <textarea
+        id="rcb-epigraph"
+        name="epigraph"
+        rows="2"
+        placeholder="I regret to inform Your Grace that Your Grace's son fell while hunting a fiend..."
+      >{{epigraph}}</textarea>
+    </div>
+
+    <div class="rcb-form-group">
+      <label for="rcb-epigraph-author">{{localize "REDCROWN_BESTIARY.Lore.EpigraphAuthor"}}</label>
+      <input
+        id="rcb-epigraph-author"
+        type="text"
+        name="epigraphAuthor"
+        value="{{epigraphAuthor}}"
+        placeholder="Kavin Jell, estate steward"
+      />
+    </div>
+
+    <div class="rcb-form-group rcb-editor-group">
+      <label>{{localize "REDCROWN_BESTIARY.Lore.GeneralLore"}}</label>
+      <prose-mirror name="general" value="{{generalRaw}}" compact>
+        {{{generalEnriched}}}
+      </prose-mirror>
+    </div>
+
+    <div class="rcb-form-group rcb-editor-group">
+      <label>
+        <i class="fa-solid fa-user-secret"></i>
+        {{localize "REDCROWN_BESTIARY.Lore.GMNotes"}}
+        <small>({{localize "REDCROWN_BESTIARY.Lore.GMNotesHint"}})</small>
+      </label>
+      <prose-mirror name="gmNotes" value="{{gmNotesRaw}}" compact>
+        {{{gmNotesEnriched}}}
+      </prose-mirror>
+    </div>
+
+    <footer class="rcb-dialog-footer">
+      <button type="button" class="rcb-btn-secondary" data-action="cancel">
+        {{localize "REDCROWN_BESTIARY.Actions.Cancel"}}
+      </button>
+      <button type="submit" class="rcb-btn-primary">
+        <i class="fa-solid fa-floppy-disk"></i>
+        {{localize "REDCROWN_BESTIARY.Actions.Save"}}
+      </button>
+    </footer>
+  {{/if}}
+</div>
