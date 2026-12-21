@@ -42,7 +42,8 @@ function normalizeIWR(entry, kind) {
   const type = String(entry?.type ?? "unknown");
   const label = entry?.typeLabel || entry?.label || humanizeSlug(type);
   const exceptions = Array.isArray(entry?.exceptions)
-    ? entry.exceptions.map((e) => (typeof e === "string" ? humanizeSlug(e) : String(e?.label ?? e?.type ?? "")))
+    ? entry.exceptions
+        .map((e) => (typeof e === "string" ? humanizeSlug(e) : String(e?.label ?? e?.type ?? "")))
         .filter(Boolean)
     : [];
 
@@ -60,7 +61,8 @@ function normalizeIWR(entry, kind) {
 
   if (kind === "resistance") {
     base.doubleVs = Array.isArray(entry?.doubleVs)
-      ? entry.doubleVs.map((d) => (typeof d === "string" ? humanizeSlug(d) : String(d?.label ?? d?.type ?? "")))
+      ? entry.doubleVs
+          .map((d) => (typeof d === "string" ? humanizeSlug(d) : String(d?.label ?? d?.type ?? "")))
           .filter(Boolean)
       : [];
   }
@@ -126,24 +128,50 @@ function extractBlock3(actor) {
 }
 
 /**
- * Extract Block 4: Movement.
+ * Extract Block 4: Movement (PF2e v14 system.movement.speeds + legacy fallback).
  */
 function extractBlock4(actor) {
-  const speed = actor.system?.attributes?.speed ?? {};
-  const otherRaw = Array.isArray(speed.otherSpeeds) ? speed.otherSpeeds : [];
-  const other = otherRaw
-    .filter((s) => s && Number(s.value ?? 0) > 0)
-    .map((s) => ({
-      type: String(s.type ?? "other"),
-      value: Number(s.value ?? 0),
-      label: `${humanizeSlug(s.type ?? "Other")} ${Number(s.value ?? 0)} ft.`
-    }));
+  const movement = actor.system?.movement ?? {};
+  const speedsObj = movement.speeds ?? null;
+  const legacySpeed = actor.system?.attributes?.speed ?? {};
 
-  return {
-    land: Number(speed.value ?? 0),
-    other,
-    details: String(speed.details ?? "").trim()
-  };
+  let land = 0;
+  const other = [];
+
+  if (speedsObj && typeof speedsObj === "object") {
+    land = Number(speedsObj.land?.value ?? speedsObj.land?.total ?? 0);
+    for (const [type, spd] of Object.entries(speedsObj)) {
+      if (type === "land" || !spd) continue;
+      const val = Number(spd.value ?? spd.total ?? 0);
+      if (Number.isFinite(val) && val > 0) {
+        other.push({
+          type,
+          value: val,
+          label: `${humanizeSlug(type)} ${val} ft.`
+        });
+      }
+    }
+  }
+
+  if (land === 0 && Number(legacySpeed.value ?? legacySpeed.total ?? 0) > 0) {
+    land = Number(legacySpeed.value ?? legacySpeed.total ?? 0);
+  }
+
+  if (other.length === 0 && Array.isArray(legacySpeed.otherSpeeds)) {
+    for (const s of legacySpeed.otherSpeeds) {
+      const val = Number(s?.value ?? s?.total ?? 0);
+      if (s && Number.isFinite(val) && val > 0) {
+        other.push({
+          type: String(s.type ?? "other"),
+          value: val,
+          label: `${humanizeSlug(s.type ?? "Other")} ${val} ft.`
+        });
+      }
+    }
+  }
+
+  const details = String(movement.details ?? legacySpeed.details ?? "").trim();
+  return { land, other, details };
 }
 
 /**
@@ -162,7 +190,7 @@ function extractBlock5(actor) {
 }
 
 /**
- * Extract Block 6: Perception & Senses.
+ * Extract Block 6: Perception & Senses (guards Infinity range on Darkvision).
  */
 function extractBlock6(actor) {
   const perceptionMod = Number(
@@ -182,14 +210,24 @@ function extractBlock6(actor) {
         senses.push({ type: s, acuity: null, range: null, label: humanizeSlug(s) });
         continue;
       }
+      const rawRange = Number(s.range);
+      const hasFiniteRange = Number.isFinite(rawRange) && rawRange > 0;
       const baseName = s.label || humanizeSlug(s.type ?? "");
       const parts = [baseName];
-      if (s.acuity && s.acuity !== "precise") parts.push(`(${s.acuity})`);
-      if (Number(s.range) > 0) parts.push(`${s.range} ft.`);
+      if (
+        s.acuity &&
+        s.acuity !== "precise" &&
+        !baseName.toLowerCase().includes(String(s.acuity).toLowerCase())
+      ) {
+        parts.push(`(${s.acuity})`);
+      }
+      if (hasFiniteRange && !baseName.includes("ft.")) {
+        parts.push(`${rawRange} ft.`);
+      }
       senses.push({
         type: String(s.type ?? ""),
         acuity: s.acuity ?? null,
-        range: Number(s.range) > 0 ? Number(s.range) : null,
+        range: hasFiniteRange ? rawRange : null,
         label: parts.join(" ").trim()
       });
     }
@@ -209,16 +247,23 @@ function extractBlock6(actor) {
 }
 
 /**
- * Extract Block 7: Trained & Notable Skills (including NPC Lore items).
+ * Extract Block 7: Trained & Notable Skills only (excludes untrained core skills).
  */
 function extractBlock7(actor) {
   const skills = [];
   const seen = new Set();
 
-  // PF2e NPCs list trained/notable skills in actor.system.skills
+  const sourceSkills = actor._source?.system?.skills ?? {};
+  const hasSourceSkills = Object.keys(sourceSkills).length > 0;
   const sysSkills = actor.system?.skills ?? {};
+
   for (const [slug, data] of Object.entries(sysSkills)) {
     if (!data) continue;
+    const isTrainedOrNotable = hasSourceSkills
+      ? (Object.hasOwn(sourceSkills, slug) || data.visible === true)
+      : (data.visible === true || Number(data.rank ?? 0) > 0);
+    if (!isTrainedOrNotable) continue;
+
     const mod = Number(actor.skills?.[slug]?.mod ?? data.base ?? data.value ?? 0);
     const label = actor.skills?.[slug]?.label || SKILL_LABELS[slug] || humanizeSlug(slug);
     skills.push({

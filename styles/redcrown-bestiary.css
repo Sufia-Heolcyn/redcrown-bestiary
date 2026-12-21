@@ -3,6 +3,8 @@
    Strictly scoped under .redcrown-bestiary and .rcb-chat-card
    ========================================================================== */
 
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap");
+
 .redcrown-bestiary {
   --rcb-bg-void: #0a0908;
   --rcb-bg-panel: #12100e;
@@ -19,7 +21,7 @@
   --rcb-text-primary: #ece5d8;
   --rcb-text-body: #cfc6b6;
   --rcb-text-muted: #8f8678;
-  --rcb-font-display: "Modesto Condensed", "Cinzel", Georgia, "Times New Roman", serif;
+  --rcb-font-display: "EB Garamond", Georgia, "Times New Roman", serif;
   --rcb-font-body: "Signika", system-ui, -apple-system, sans-serif;
 
   color: var(--rcb-text-body);
@@ -30,6 +32,14 @@
   background: linear-gradient(180deg, #1b1613 0%, #0e0c0b 100%);
   border-bottom: 1px solid var(--rcb-border-brass);
   color: var(--rcb-gold);
+}
+
+.redcrown-bestiary .window-header .window-title {
+  font-family: var(--rcb-font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  color: var(--rcb-text-primary);
 }
 
 .redcrown-bestiary .window-content {
@@ -79,9 +89,11 @@
 }
 
 .redcrown-bestiary .rcb-brand-emblem {
-  width: 30px;
-  height: 30px;
-  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--rcb-border-brass);
   flex-shrink: 0;
 }
 
@@ -602,14 +614,10 @@
   height: 270px;
   margin: 0.1rem 0;
   overflow: hidden;
-  border-radius: 2px;
 }
 
 .redcrown-bestiary .rcb-portrait-aura {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 52%, rgba(164, 126, 76, 0.18) 0%, transparent 66%);
-  pointer-events: none;
+  display: none;
 }
 
 .redcrown-bestiary .rcb-portrait-img {
@@ -618,9 +626,7 @@
   max-height: 100%;
   object-fit: contain;
   border: none;
-  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.85));
-  -webkit-mask-image: radial-gradient(ellipse 84% 86% at 50% 48%, #000 68%, transparent 100%);
-  mask-image: radial-gradient(ellipse 84% 86% at 50% 48%, #000 68%, transparent 100%);
+  filter: none;
 }
 
 /* ==========================================================================
@@ -1389,10 +1395,12 @@
 }
 
 .redcrown-bestiary .rcb-empty-emblem {
-  width: 72px;
-  height: 72px;
-  opacity: 0.45;
-  border: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0.78;
+  border: 1px solid var(--rcb-border-brass);
 }
 
 .redcrown-bestiary .rcb-empty-state h2 {
@@ -1572,8 +1580,10 @@
 .rcb-chat-title {
   margin: 0;
   border: none;
-  font-size: 0.95rem;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: 0.03em;
   color: #f0e6d2;
 }
 

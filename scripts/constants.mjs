@@ -13,8 +13,8 @@ export const TEMPLATES = {
 };
 
 export const ASSETS = {
-  EMBLEM: `modules/${MODULE_ID}/assets/icons/redcrown-emblem.svg`,
-  UNKNOWN_CREATURE: `modules/${MODULE_ID}/assets/icons/unknown-creature.svg`
+  EMBLEM: `modules/${MODULE_ID}/assets/icons/redcrown-emblem.png`,
+  UNKNOWN_CREATURE: `modules/${MODULE_ID}/assets/icons/redcrown-emblem.png`
 };
 
 export const SETTINGS = {
